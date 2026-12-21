@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AWS Admin Portal | Billing, CRM &amp; Letterhead</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,4 40,22 32,32 24,22' fill='%2306b6d4'/%3E%3Cpolygon points='56,18 44,32 32,32 40,22' fill='%238b5cf6'/%3E%3Cpolygon points='56,46 40,42 32,32 44,32' fill='%23f59e0b'/%3E%3Cpolygon points='32,60 24,42 32,32 40,42' fill='%23ec4899'/%3E%3Cpolygon points='8,46 20,32 32,32 24,42' fill='%232563eb'/%3E%3Cpolygon points='8,18 24,22 32,32 20,32' fill='%2310b981'/%3E%3C/svg%3E" />
+  <style>
+    :root{--bg:#0b1120;--panel:#111827;--card:#1e293b;--border:#334155;--txt:#f8fafc;--muted:#94a3b8;--cyan:#06b6d4;--mag:#c026d3;--org:#f97316;--green:#16a34a;--red:#ef4444;--grad:linear-gradient(135deg,#06b6d4,#7c3aed,#f97316)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5}
+    .hidden{display:none!important}
+    #lockScreen{position:fixed;inset:0;background:radial-gradient(circle at 50% 20%,#1e293b,#0b1120);display:flex;align-items:center;justify-content:center;z-index:9999;padding:20px}
+    .lock-box{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:34px;width:100%;max-width:380px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+    .lock-box h2{margin:12px 0 6px;font-size:20px}
+    .lock-box p{font-size:13px;color:var(--muted);margin-bottom:20px}
+    header{background:var(--panel);border-bottom:1px solid var(--border);padding:12px 22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;position:sticky;top:0;z-index:100}
+    .brand{display:flex;align-items:center;gap:10px}
+    .aws-a{color:#06b6d4}.aws-w{color:#c026d3}.aws-s{color:#f97316}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap}
+    .tab-btn{background:var(--card);border:1px solid var(--border);color:var(--muted);padding:8px 14px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer}
+    .tab-btn.active,.tab-btn:hover{background:var(--grad);color:#fff;border-color:transparent}
+    main{max-width:1320px;margin:0 auto;padding:20px}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+    .stat{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px}
+    .stat span{font-size:12px;color:var(--muted);display:block}
+    .stat strong{font-size:22px;display:block;margin-top:4px}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px;margin-bottom:18px}
+    .card h3{font-size:15.5px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    label{display:block;font-size:11.5px;color:var(--muted);margin-bottom:4px;font-weight:600}
+    input,select,textarea{width:100%;padding:8px 11px;border-radius:8px;background:var(--card);border:1px solid var(--border);color:var(--txt);font-size:13px;outline:none}
+    input:focus,select:focus,textarea:focus{border-color:var(--cyan)}
+    .btn{padding:8px 14px;border-radius:8px;border:none;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+    .btn-primary{background:var(--grad);color:#fff}
+    .btn-green{background:var(--green);color:#fff}
+    .btn-dark{background:var(--card);color:var(--txt);border:1px solid var(--border)}
+    .btn-red{background:rgba(239,68,68,.18);color:#fca5a5;border:1px solid rgba(239,68,68,.35)}
+    .btn-sm{padding:5px 9px;font-size:12px}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;font-size:13px}
+    th,td{padding:9px 10px;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap}
+    th{color:var(--muted);font-size:12px;background:rgba(30,41,59,.6)}
+    .pill{padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;display:inline-block}
+    .p-pend{background:rgba(245,158,11,.18);color:#fcd34d}.p-work{background:rgba(56,189,248,.18);color:#7dd3fc}
+    .p-done{background:rgba(22,163,74,.2);color:#86efac}.p-due{color:#fca5a5;font-weight:700}
+    .split{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;align-items:start}
+    .sheet{background:#ffffff;color:#0f172a;border-radius:10px;overflow:hidden;box-shadow:0 12px 35px rgba(0,0,0,.45);min-height:860px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+    .lh-top{display:flex;justify-content:space-between;align-items:flex-start;padding:22px 28px 14px;border-bottom:3px solid #0b1120;position:relative}
+    .lh-ribbon{position:absolute;top:0;right:0;width:46%;height:11px;background:linear-gradient(90deg,#06b6d4 0%,#c026d3 50%,#f97316 100%)}
+    .lh-brand{display:flex;align-items:center;gap:12px}
+    .lh-title{text-align:right}
+    .lh-title h2{font-size:21px;color:#0b1120;letter-spacing:1px}
+    .lh-title p{font-size:11.5px;color:#475569}
+    .lh-body{padding:18px 28px;flex:1;font-size:12.5px;color:#1e293b}
+    .ref-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:6px;padding:8px 12px;margin-bottom:14px;font-size:11.5px}
+    .ref-strip span{display:block;color:#64748b;font-size:10px;font-weight:700;text-transform:uppercase}
+    .ref-strip strong{color:#0f172a;font-size:12px}
+    .addr-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+    .addr-box{border:1px solid #e2e8f0;border-radius:6px;padding:10px 12px;background:#ffffff}
+    .addr-box .lbl{font-size:10.5px;font-weight:800;color:#0284c7;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px;border-bottom:1px solid #e2e8f0;padding-bottom:3px}
+    .addr-box .txt{white-space:pre-line;font-size:12px;color:#334155;line-height:1.45}
+    .lh-table{width:100%;border-collapse:collapse;margin:10px 0}
+    .lh-table th{background:#0b1120;color:#fff;padding:7px 9px;font-size:11.5px;text-align:left}
+    .lh-table td{padding:7px 9px;border-bottom:1px solid #e2e8f0;color:#0f172a;white-space:normal}
+    .lh-totals{width:260px;margin-left:auto;margin-top:8px}
+    .lh-totals div{display:flex;justify-content:space-between;padding:4px 0;font-size:12.5px}
+    .lh-totals .grand{border-top:2px solid #0b1120;font-weight:800;font-size:14px;padding-top:6px;margin-top:3px}
+    .lh-taxbox{margin-top:12px;padding:9px 11px;background:#f8fafc;border-left:4px solid #06b6d4;font-size:11px;color:#334155}
+    .lh-foot{background:#0b1120;color:#e2e8f0;padding:11px 28px;font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:3px solid #f97316}
+    .item-row{display:grid;grid-template-columns:1fr 2fr .55fr .95fr auto;gap:6px;margin-bottom:7px;align-items:center}
+    @media(max-width:960px){.stats,.grid3,.grid4,.split,.ref-strip{grid-template-columns:1fr 1fr}.grid2,.addr-grid{grid-template-columns:1fr}}
+    @media print{
+      body{background:#fff!important;color:#000!important}
+      header,#lockScreen,.no-print{display:none!important}
+      main{padding:0!important;max-width:100%!important}
+      .split{display:block!important}
+      .sheet{box-shadow:none!important;border-radius:0!important;min-height:100vh!important}
+      .lh-table th,.lh-foot,.lh-ribbon,.lh-taxbox,.ref-strip{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    }
+  </style>
+</head>
+<body>
+  <div id="lockScreen">
+    <div class="lock-box">
+      <div style="width:62px;height:62px;margin:0 auto" id="lockLogo"></div>
+      <h2><span class="aws-a">A</span><span class="aws-w">W</span><span class="aws-s">S</span> Admin Portal</h2>
+      <p>Anipriya Web Solutions — Private CRM &amp; Billing<br><small>(Default PIN: 1234)</small></p>
+      <input type="password" id="pinInput" placeholder="Enter PIN" style="text-align:center;font-size:18px;letter-spacing:4px;margin-bottom:12px" onkeydown="if(event.key==='Enter')unlock()" />
+      <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="unlock()">🔓 Unlock Portal</button>
+      <p id="pinErr" style="color:#fca5a5;margin-top:10px;font-size:12px"></p>
+    </div>
+  </div>
+
+  <header class="no-print">
+    <div class="brand">
+      <div style="width:36px;height:36px" id="hdrLogo"></div>
+      <div>
+        <strong style="font-size:16px"><span class="aws-a">A</span><span class="aws-w">W</span><span class="aws-s">S</span> Business Portal</strong>
+        <div style="font-size:11px;color:var(--muted)">Anipriya Web Solutions — CRM, Billing &amp; Letterhead</div>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('crm',this)">👥 Clients &amp; Payments</button>
+      <button class="tab-btn" onclick="showTab('invoice',this)">🧾 Invoice Generator</button>
+      <button class="tab-btn" onclick="showTab('letter',this)">📄 Letterhead Writer</button>
+      <button class="tab-btn" onclick="showTab('settings',this)">⚙️ Settings &amp; Backup</button>
+      <button class="tab-btn" onclick="lockPortal()" title="Lock">🔒</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="tab-crm" class="no-print">
+      <div class="stats">
+        <div class="stat"><span>Total Clients / Projects</span><strong id="stTotal">0</strong></div>
+        <div class="stat"><span>India Revenue (INR ₹)</span><strong style="color:#38bdf8" id="stInr">₹0</strong></div>
+        <div class="stat"><span>Global Revenue (USD $)</span><strong style="color:#4ade80" id="stUsd">$0</strong></div>
+        <div class="stat"><span>Pending Balances (Clients)</span><strong style="color:#fbbf24" id="stDue">0</strong></div>
+      </div>
+
+      <div class="card">
+        <h3><span id="formTitle">➕ Add New Client / Project</span><button class="btn btn-dark btn-sm" onclick="resetClientForm()">Reset Form</button></h3>
+        <input type="hidden" id="editId" />
+        <div class="grid4" style="margin-bottom:10px">
+          <div><label>Project Code</label><input id="cCode" placeholder="AWS-2026-001" /></div>
+          <div><label>Client Name *</label><input id="cName" placeholder="e.g. John Smith / Rajesh Sharma" /></div>
+          <div><label>Business Name</label><input id="cBiz" placeholder="e.g. Glow Salon Dubai" /></div>
+          <div><label>Region / Tax Mode</label>
+            <select id="cRegion" onchange="autoCurr()">
+              <option value="International">🌍 International (Export 0% GST)</option>
+              <option value="India">🇮🇳 India (PAN / Local)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid4" style="margin-bottom:10px">
+          <div><label>Country / Full Address</label><input id="cCountry" placeholder="Dubai, UAE / Delhi, India" /></div>
+          <div><label>WhatsApp / Phone</label><input id="cPhone" placeholder="+971... / +91..." /></div>
+          <div><label>Client Email</label><input id="cEmail" placeholder="client@example.com" /></div>
+          <div><label>Service / Work Scope</label><input id="cWork" placeholder="Business Website + Booking" /></div>
+        </div>
+        <div class="grid4" style="margin-bottom:10px">
+          <div><label>PO / Quotation No. (Optional)</label><input id="cPo" placeholder="e.g. PO-8841 / QT-102" /></div>
+          <div><label>Currency</label>
+            <select id="cCurr"><option value="USD">USD ($)</option><option value="INR">INR (₹)</option><option value="GBP">GBP (£)</option><option value="AED">AED</option><option value="AUD">AUD ($)</option></select>
+          </div>
+          <div><label>Total Amount</label><input type="number" id="cTotal" placeholder="450" /></div>
+          <div><label>Advance / Paid</label><input type="number" id="cPaid" placeholder="225" /></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+          <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+            <div style="display:flex;align-items:center;gap:6px"><label style="margin:0">Status:</label>
+              <select id="cStatus" style="width:auto"><option value="Pending">Pending</option><option value="In Progress">In Progress</option><option value="Demo Sent">Demo Sent</option><option value="Delivered">Delivered</option></select>
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer"><input type="checkbox" id="cFira" style="width:auto" /> FIRA / FIRC Saved</label>
+          </div>
+          <button class="btn btn-primary" onclick="saveClient()">💾 Save Client Record</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>
+          <span>📋 Client &amp; Payment Ledger</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <select id="fltRegion" onchange="renderClients()" style="width:auto;padding:6px 10px">
+              <option value="all">All Clients</option><option value="International">🌍 International</option><option value="India">🇮🇳 India</option><option value="due">⏳ Balance Pending</option>
+            </select>
+            <button class="btn btn-green btn-sm" onclick="exportCSV()">📥 Export Excel (CSV)</button>
+          </div>
+        </h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Code</th><th>Client &amp; Business</th><th>Region</th><th>PO / Ref</th><th>Total</th><th>Paid</th><th>Balance</th><th>Status</th><th>FIRA</th><th>Actions</th></tr></thead>
+            <tbody id="clientRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-invoice" class="hidden">
+      <div class="split">
+        <div class="card no-print">
+          <h3>🧾 Create Corporate Invoice</h3>
+          <div style="margin-bottom:9px">
+            <label>Auto-Fill from Saved Client</label>
+            <select id="invClientSel" onchange="fillInvoiceFromClient()"><option value="">-- Select Client or Type Manually --</option></select>
+          </div>
+          <div class="grid3" style="margin-bottom:9px">
+            <div><label>Invoice No.</label><input id="invNo" oninput="renderInv()" /></div>
+            <div><label>Invoice Date</label><input type="date" id="invDate" oninput="renderInv()" /></div>
+            <div><label>Due Date</label><input type="date" id="invDue" oninput="renderInv()" /></div>
+          </div>
+          <div class="grid3" style="margin-bottom:9px">
+            <div><label>PO Number</label><input id="invPo" placeholder="e.g. PO-2026-884" oninput="renderInv()" /></div>
+            <div><label>Quotation / Ref No.</label><input id="invRef" placeholder="e.g. QT-105 / Email" oninput="renderInv()" /></div>
+            <div><label>Project Code</label><input id="invCode" placeholder="AWS-2026-001" oninput="renderInv()" /></div>
+          </div>
+          <div class="grid2" style="margin-bottom:9px">
+            <div>
+              <label>BILL TO (Client Name, Address, Email, Tax ID)</label>
+              <textarea id="invBillTo" rows="3" placeholder="Client / Company Name&#10;Street Address, City, Country&#10;Email / Phone / VAT or GSTIN" oninput="syncShip();renderInv()"></textarea>
+            </div>
+            <div>
+              <label style="display:flex;justify-content:space-between;align-items:center">
+                <span>SHIP TO / DELIVER TO</span>
+                <span style="font-weight:500;cursor:pointer"><input type="checkbox" id="sameShip" checked style="width:auto;vertical-align:middle" onchange="syncShip();renderInv()" /> Same as Bill To</span>
+              </label>
+              <textarea id="invShipTo" rows="3" placeholder="Delivery Branch / Website Domain / Server Location" oninput="renderInv()"></textarea>
+            </div>
+          </div>
+          <div class="grid3" style="margin-bottom:10px">
+            <div><label>Tax &amp; Region Mode</label>
+              <select id="invMode" onchange="renderInv()">
+                <option value="export">🌍 International (0% GST)</option>
+                <option value="india_pan">🇮🇳 India (PAN / Exempt)</option>
+                <option value="india_gst">🇮🇳 India (18% GST)</option>
+              </select>
+            </div>
+            <div><label>Currency</label>
+              <select id="invCurr" onchange="renderInv()"><option value="$">USD ($)</option><option value="₹">INR (₹)</option><option value="£">GBP (£)</option><option value="AED ">AED</option><option value="A$">AUD (A$)</option></select>
+            </div>
+            <div><label>Advance Paid</label><input type="number" id="invAdv" value="0" oninput="renderInv()" /></div>
+          </div>
+          <label>Services / Products (Code, Description, Qty, Rate)</label>
+          <div id="invItemsBox"></div>
+          <button class="btn btn-dark btn-sm" style="margin-bottom:12px" onclick="addInvItem()">+ Add Item Row</button>
+          <div style="margin-bottom:12px"><label>Payment Terms / Special Instructions</label><textarea id="invNotes" rows="2" oninput="renderInv()">50% advance to initiate, 50% balance upon live demo approval before final handover.</textarea></div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="window.print()">🖨️ Print / Save Invoice as PDF</button>
+        </div>
+
+        <div class="sheet" id="invSheet">
+          <div>
+            <div class="lh-top">
+              <div class="lh-ribbon"></div>
+              <div class="lh-brand">
+                <div style="width:52px;height:52px" class="svg-slot"></div>
+                <div>
+                  <div style="font-size:19px;font-weight:900;line-height:1"><span class="aws-a">A</span><span class="aws-w">W</span><span class="aws-s">S</span></div>
+                  <div style="font-size:12px;font-weight:800;letter-spacing:.6px;color:#0b1120">ANIPRIYA WEB SOLUTIONS</div>
+                  <div style="font-size:10.5px;color:#475569" id="pPanTop">Websites • Portals • E-Billing Solutions</div>
+                </div>
+              </div>
+              <div class="lh-title">
+                <h2>INVOICE</h2>
+                <p><strong id="pInvNo">#INV-2026-001</strong></p>
+                <p id="pInvDate"></p>
+                <p id="pInvDue"></p>
+              </div>
+            </div>
+            <div class="lh-body">
+              <div class="ref-strip">
+                <div><span>PO Number</span><strong id="pInvPo">—</strong></div>
+                <div><span>Quotation / Ref No.</span><strong id="pInvRef">—</strong></div>
+                <div><span>Project Code</span><strong id="pInvCode">AWS-2026-001</strong></div>
+                <div><span>Supplier PAN</span><strong id="pPanVal"></strong></div>
+              </div>
+              <div class="addr-grid">
+                <div class="addr-box">
+                  <div class="lbl">Bill To</div>
+                  <div class="txt" id="pBillTo">Client Name &amp; Billing Address</div>
+                </div>
+                <div class="addr-box">
+                  <div class="lbl">Ship To / Deliver To</div>
+                  <div class="txt" id="pShipTo">Same as Billing Address</div>
+                </div>
+              </div>
+              <table class="lh-table">
+                <thead><tr><th>Code</th><th>Service / Product Description</th><th>Qty</th><th>Rate</th><th style="text-align:right">Amount</th></tr></thead>
+                <tbody id="pInvRows"></tbody>
+              </table>
+              <div class="lh-totals">
+                <div><span>Subtotal</span><span id="pSub">$0</span></div>
+                <div><span>Tax / GST</span><span id="pTax">$0</span></div>
+                <div class="grand"><span>Total Amount</span><span id="pGrand">$0</span></div>
+                <div><span>Advance Paid</span><span id="pAdv" style="color:#16a34a">-$0</span></div>
+                <div class="grand" style="color:#0284c7"><span>Balance Due</span><span id="pBal">$0</span></div>
+              </div>
+              <div class="lh-taxbox" id="pTaxBox"></div>
+              <div style="margin-top:12px;font-size:11.5px;color:#334155"><strong>Terms &amp; Notes:</strong> <span id="pInvNotes"></span></div>
+              <div style="margin-top:10px;font-size:11.5px;color:#0f172a" id="pPayDetails"></div>
+            </div>
+          </div>
+          <div class="lh-foot" id="pInvFoot"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-letter" class="hidden">
+      <div class="split">
+        <div class="card no-print">
+          <h3>📄 Automatic Letterhead Writer</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+            <button class="btn btn-dark btn-sm" onclick="loadTpl('pitch')">🌍 Global Proposal</button>
+            <button class="btn btn-dark btn-sm" onclick="loadTpl('quote')">💰 Quotation Letter</button>
+            <button class="btn btn-dark btn-sm" onclick="loadTpl('handover')">✅ Handover Letter</button>
+            <button class="btn btn-dark btn-sm" onclick="loadTpl('clear')">🧹 Clear</button>
+          </div>
+          <div class="grid2" style="margin-bottom:10px">
+            <div><label>Date</label><input type="date" id="ltDate" oninput="renderLetter()" /></div>
+            <div><label>Ref / Quotation / PO No.</label><input id="ltRef" value="AWS-QT-2026-001" oninput="renderLetter()" /></div>
+          </div>
+          <div style="margin-bottom:10px"><label>Recipient (To)</label><input id="ltTo" placeholder="Client Name / Company Name" oninput="renderLetter()" /></div>
+          <div style="margin-bottom:10px"><label>Subject</label><input id="ltSub" placeholder="Website Development Proposal" oninput="renderLetter()" /></div>
+          <div style="margin-bottom:12px"><label>Letter Content</label><textarea id="ltBody" rows="12" oninput="renderLetter()"></textarea></div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="window.print()">🖨️ Print / Save Letterhead as
