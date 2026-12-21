@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anipriya Web Solutions (AWS) | Custom Websites & Business Portals</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,4 40,22 32,32 24,22' fill='%2306b6d4'/%3E%3Cpolygon points='56,18 44,32 32,32 40,22' fill='%238b5cf6'/%3E%3Cpolygon points='56,46 40,42 32,32 44,32' fill='%23f59e0b'/%3E%3Cpolygon points='32,60 24,42 32,32 40,42' fill='%23ec4899'/%3E%3Cpolygon points='8,46 20,32 32,32 24,42' fill='%232563eb'/%3E%3Cpolygon points='8,18 24,22 32,32 20,32' fill='%2310b981'/%3E%3C/svg%3E" />
+  <style>
+    :root{--bg:#0b1120;--bg2:#0f172a;--card:rgba(30,41,59,.55);--card-h:rgba(30,41,59,.88);--border:rgba(148,163,184,.18);--txt:#f8fafc;--muted:#94a3b8;--blue:#38bdf8;--teal:#14b8a6;--grad:linear-gradient(135deg,#2563eb 0%,#06b6d4 55%,#14b8a6 100%);--nav:rgba(11,17,32,.9);--inp:rgba(15,23,42,.88);--sh:0 12px 30px rgba(0,0,0,.35)}
+    [data-theme="light"]{--bg:#f8fafc;--bg2:#ffffff;--card:#ffffff;--card-h:#f1f5f9;--border:#e2e8f0;--txt:#0f172a;--muted:#475569;--blue:#0284c7;--teal:#0d9488;--nav:rgba(255,255,255,.94);--inp:#f8fafc;--sh:0 10px 26px rgba(15,23,42,.08)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;transition:background .25s,color .25s;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1200px;margin:0 auto;padding:0 20px}
+    header{position:sticky;top:0;z-index:1000;background:var(--nav);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+    .nav-wrap{display:flex;align-items:center;justify-content:space-between;height:78px;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand-logo{width:52px;height:52px;flex-shrink:0}
+    .brand-logo svg,.footer-logo svg{width:100%;height:100%;display:block}
+    .brand-text h1{font-size:19px;font-weight:900;line-height:1.1;letter-spacing:.4px}
+    .aws-a{color:#06b6d4}.aws-w{color:#c026d3}.aws-s{color:#f97316}
+    .brand-text .sub{font-size:11px;font-weight:700;letter-spacing:.7px;display:block;margin-top:2px}
+    .brand-text .tag{font-size:10px;color:var(--muted);display:block}
+    .nav-links{display:flex;align-items:center;gap:22px;list-style:none}
+    .nav-links a{font-size:14px;font-weight:500;color:var(--muted);transition:color .2s}
+    .nav-links a:hover{color:var(--blue)}
+    .nav-actions{display:flex;align-items:center;gap:10px}
+    .pill-btn{background:var(--card);border:1px solid var(--border);color:var(--txt);padding:8px 13px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+    .pill-btn:hover{border-color:var(--blue)}
+    .cta-btn{background:var(--grad);color:#fff!important;border:none;padding:10px 18px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:0 6px 18px rgba(14,165,233,.28);transition:transform .2s,opacity .2s}
+    .cta-btn:hover{transform:translateY(-2px);opacity:.95}
+    .sec-btn{background:var(--card);color:var(--txt);border:1px solid var(--border);padding:12px 22px;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+    .sec-btn:hover{border-color:var(--blue);background:var(--card-h)}
+    .hamburger{display:none;background:var(--card);border:1px solid var(--border);color:var(--txt);padding:8px 12px;border-radius:8px;cursor:pointer;font-size:18px}
+    .hero{padding:74px 0 56px;text-align:center;background:radial-gradient(circle at 50% 0%,rgba(14,165,233,.15),transparent 62%)}
+    .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.3);color:var(--blue);font-size:13px;font-weight:600;margin-bottom:20px}
+    .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+    .hero h2{font-size:clamp(32px,5vw,56px);font-weight:800;line-height:1.15;max-width:900px;margin:0 auto 18px}
+    .grad-text{background:linear-gradient(90deg,#38bdf8,#c084fc,#fb923c);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .hero p{max-width:760px;margin:0 auto 28px;font-size:16px;color:var(--muted)}
+    .hero-btns{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-bottom:46px}
+    .hero-btns .cta-btn{padding:13px 26px;font-size:15px;border-radius:12px}
+    .trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:left}
+    .trust-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;align-items:center;gap:12px;box-shadow:var(--sh)}
+    .trust-icon{width:40px;height:40px;border-radius:10px;flex-shrink:0;background:rgba(56,189,248,.12);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:18px}
+    .trust-card h4{font-size:14px;font-weight:700;margin-bottom:2px}
+    .trust-card p{font-size:12px;color:var(--muted);margin:0;line-height:1.35}
+    .pay-strip{margin-top:26px;display:flex;justify-content:center;flex-wrap:wrap;gap:10px;align-items:center;font-size:12px;color:var(--muted)}
+    .pay-pill{background:var(--card);border:1px solid var(--border);padding:5px 12px;border-radius:999px;font-weight:600;color:var(--txt)}
+    section{padding:68px 0}
+    .sec-head{text-align:center;max-width:720px;margin:0 auto 38px}
+    .sec-head h3{font-size:clamp(26px,3.5vw,38px);font-weight:800;margin-bottom:10px}
+    .sec-head p{color:var(--muted);font-size:15px}
+    .card-grid,.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .card,.price-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--sh);transition:transform .2s,border-color .2s}
+    .card:hover{transform:translateY(-4px);border-color:var(--blue)}
+    .price-card.popular{border:2px solid var(--teal);position:relative}
+    .pop-tag{position:absolute;top:-12px;right:20px;background:var(--teal);color:#fff;font-size:11px;font-weight:700;padding:3px 12px;border-radius:999px}
+    .icon-box{width:44px;height:44px;border-radius:12px;background:rgba(56,189,248,.12);display:flex;align-items:center;justify-content:center;font-size:21px;margin-bottom:14px}
+    .card h4{font-size:17px;font-weight:700;margin-bottom:8px}
+    .card p{font-size:13.5px;color:var(--muted);margin-bottom:14px}
+    .feat-list{list-style:none;margin-bottom:18px}
+    .feat-list li{font-size:13px;color:var(--muted);margin-bottom:6px;display:flex;gap:8px}
+    .feat-list li::before{content:"✓";color:var(--teal);font-weight:800}
+    .card-btn{width:100%;padding:10px;border-radius:10px;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.3);color:var(--blue);font-weight:600;font-size:13px;cursor:pointer}
+    .card-btn:hover{background:var(--grad);color:#fff;border-color:transparent}
+    .est-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:30px;box-shadow:var(--sh);display:grid;grid-template-columns:1.35fr 1fr;gap:30px;align-items:center}
+    .est-group{margin-bottom:18px}
+    .est-group label{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
+    .est-sel,.f-inp{width:100%;padding:12px 14px;border-radius:10px;background:var(--inp);border:1px solid var(--border);color:var(--txt);font-size:14px;outline:none}
+    .est-sel:focus,.f-inp:focus{border-color:var(--blue)}
+    .addons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .addon{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--inp);border:1px solid var(--border);border-radius:10px;font-size:13px;cursor:pointer}
+    .est-res{background:var(--bg2);border:1px solid rgba(56,189,248,.3);border-radius:16px;padding:26px;text-align:center}
+    .est-price{font-size:40px;font-weight:800;margin:8px 0}
+    .price-tag{font-size:36px;font-weight:800;color:var(--blue);margin:10px 0 4px}
+    .price-sub{font-size:13px;color:var(--muted);margin-bottom:16px}
+    .proc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .step{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;text-align:center}
+    .step-n{width:36px;height:36px;border-radius:50%;margin:0 auto 12px;background:var(--grad);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+    .contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:26px}
+    .c-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:26px;box-shadow:var(--sh)}
+    .info-row{display:flex;align-items:center;gap:14px;padding:13px;background:var(--inp);border:1px solid var(--border);border-radius:12px;margin-bottom:12px}
+    .f-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+    .f-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+    .wa-btn{background:#16a34a;color:#fff;border:none;padding:12px 20px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+    .wa-btn:hover{background:#15803d}
+    .wa-float{position:fixed;bottom:22px;right:22px;z-index:999;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;border:none;cursor:pointer;box-shadow:0 8px 24px rgba(37,211,102,.45);font-size:26px;display:flex;align-items:center;justify-content:center}
+    footer{border-top:1px solid var(--border);padding:30px 0;text-align:center;color:var(--muted);font-size:14px}
+    .footer-brand{display:inline-flex;align-items:center;gap:10px;margin-bottom:8px}
+    .footer-logo{width:34px;height:34px}
+    @media(max-width:960px){.trust-grid,.card-grid,.price-grid,.proc-grid{grid-template-columns:repeat(2,1fr)}.est-box,.contact-grid{grid-template-columns:1fr}.nav-links{display:none;position:absolute;top:78px;left:0;right:0;background:var(--bg2);flex-direction:column;padding:20px;border-bottom:1px solid var(--border)}.nav-links.open{display:flex}.hamburger{display:inline-flex}}
+    @media(max-width:640px){.trust-grid,.card-grid,.price-grid,.proc-grid,.addons,.f-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">
+        <div class="brand-logo">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-label="Anipriya Web Solutions Logo">
+            <defs>
+              <linearGradient id="p1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
+              <linearGradient id="p2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#a855f7"/><stop offset="100%" stop-color="#6d28d9"/></linearGradient>
+              <linearGradient id="p3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#ea580c"/></linearGradient>
+              <linearGradient id="p4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f472b6"/><stop offset="100%" stop-color="#db2777"/></linearGradient>
+              <linearGradient id="p5" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient>
+              <linearGradient id="p6" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#059669"/></linearGradient>
+            </defs>
+            <polygon points="50,6 63,34 50,50 37,34" fill="url(#p1)"/><polygon points="88,28 69,50 50,50 63,34" fill="url(#p2)"/>
+            <polygon points="88,72 63,66 50,50 69,50" fill="url(#p3)"/><polygon points="50,94 37,66 50,50 63,66" fill="url(#p4)"/>
+            <polygon points="12,72 31,50 50,50 37,66" fill="url(#p5)"/><polygon points="12,28 37,34 50,50 31,50" fill="url(#p6)"/>
+            <polygon points="50,24 60,40 50,50 40,40" fill="#fff" fill-opacity=".22"/><polygon points="73,63 60,60 50,50 60,50" fill="#fff" fill-opacity=".2"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1><span class="aws-a">A</span><span class="aws-w">W</span><span class="aws-s">S</span></h1>
+          <span class="sub">ANIPRIYA WEB SOLUTIONS</span>
+          <span class="tag">Global Web &amp; Digital Partner</span>
+        </div>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#services">Solutions</a></li>
+        <li><a href="#estimator">Cost Estimator</a></li>
+        <li><a href="#pricing">Pricing (USD)</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="pill-btn" id="themeBtn" onclick="toggleTheme()" title="Switch Theme">☀️</button>
+        <a href="#contact" class="cta-btn">Get Free Proposal</a>
+        <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="badge"><span class="dot"></span><span>Serving Clients Across USA, UK, Australia &amp; Dubai (UAE)</span></div>
+      <h2>High-Converting Websites Built to <span class="grad-text">Scale Your Business</span></h2>
+      <p>Anipriya Web Solutions designs ultra-fast, mobile-first business websites, online booking portals, and custom e-billing dashboards—delivered in 5 to 7 days with transparent USD pricing and zero recurring agency bloat.</p>
+      <div class="hero-btns">
+        <a href="#pricing" class="cta-btn">View USD Packages →</a>
+        <a href="#estimator" class="sec-btn">Instant Cost Calculator ($)</a>
+      </div>
+
+      <div class="trust-grid">
+        <div class="trust-card"><div class="trust-icon">⚡</div><div><h4>5–7 Day Turnaround</h4><p>Live preview link before final handover</p></div></div>
+        <div class="trust-card"><div class="trust-icon">📱</div><div><h4>100% Mobile-First</h4><p>Pixel-sharp on phones, tablets &amp; desktops</p></div></div>
+        <div class="trust-card"><div class="trust-icon">🚀</div><div><h4>SEO &amp; Speed Ready</h4><p>Clean code built to rank on Google</p></div></div>
+        <div class="trust-card"><div class="trust-icon">🛡️</div><div><h4>50% Milestone Safety</h4><p>Pay 50% upfront, 50% after demo approval</p></div></div>
+      </div>
+
+      <div class="pay-strip">
+        <span>Accepted Global Payments:</span>
+        <span class="pay-pill">PayPal</span>
+        <span class="pay-pill">Wise</span>
+        <span class="pay-pill">Payoneer</span>
+        <span class="pay-pill">Bank Wire (SWIFT)</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="sec-head">
+        <h3>Tailored Web Solutions by Industry</h3>
+        <p>Every website is custom-crafted for your brand, local market, and lead-generation workflow.</p>
+      </div>
+      <div class="card-grid" id="svcGrid"></div>
+    </div>
+  </section>
+
+  <section id="estimator">
+    <div class="container">
+      <div class="sec-head">
+        <h3>Instant Project Cost Estimator (USD)</h3>
+        <p>Select your package and optional features to get an immediate ballpark quote.</p>
+      </div>
+      <div class="est-box">
+        <div>
+          <div class="est-group">
+            <label>Choose Website Package</label>
+            <select id="estType" class="est-sel" onchange="calcEst()">
+              <option value="249">Starter Business Website ($249)</option>
+              <option value="449" selected>Growth Website + Catalog / Booking ($449)</option>
+              <option value="699">Custom Web Portal + E-Billing / CRM ($699)</option>
+            </select>
+          </div>
+          <div class="est-group">
+            <label>Optional Add-Ons</label>
+            <div class="addons">
+              <label class="addon"><input type="checkbox" id="adSeo" onchange="calcEst()" checked /> On-Page SEO &amp; Speed (+$75)</label>
+              <label class="addon"><input type="checkbox" id="adBook" onchange="calcEst()" /> Online Booking / Calendar (+$100)</label>
+              <label class="addon"><input type="checkbox" id="adBrand" onchange="calcEst()" /> Logo &amp; Brand Kit (+$80)</label>
+              <label class="addon"><input type="checkbox" id="adFast" onchange="calcEst()" /> Express 72-Hr Delivery (+$120)</label>
+            </div>
+          </div>
+        </div>
+        <div class="est-res">
+          <p style="font-size:13px;color:var(--muted)">Estimated Investment</p>
+          <div class="est-price grad-text" id="estOut">$524</div>
+          <p style="font-size:12px;color:var(--muted);margin-bottom:18px">Zero hidden fees • Official PDF invoice provided</p>
+          <button class="wa-btn" style="width:100%;justify-content:center" onclick="sendEstWA()">💬 Send Estimate on WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="container">
+      <div class="sec-head">
+        <h3>Transparent Global Pricing</h3>
+        <p>One-time project pricing in USD. No mandatory monthly retainers.</p>
+      </div>
+      <div class="price-grid">
+        <div class="price-card">
+          <div>
+            <h4>Starter Business</h4>
+            <div class="price-tag">$249</div>
+            <div class="price-sub">Best for local services, trades &amp; consultants</div>
+            <ul class="feat-list">
+              <li>Modern responsive landing website</li>
+              <li>Direct WhatsApp &amp; email lead form</li>
+              <li>Google Maps &amp; social links integration</li>
+              <li>Free Netlify deployment &amp; SSL setup</li>
+            </ul>
+          </div>
+          <button class="cta-btn" style="width:100%;justify-content:center" onclick="pickPlan('Starter Business ($249)')">Request Starter</button>
+        </div>
+        <div class="price-card popular">
+          <span class="pop-tag">MOST POPULAR</span>
+          <div>
+            <h4>Business Growth</h4>
+            <div class="price-tag">$449</div>
+            <div class="price-sub">Ideal for salons, real estate, venues &amp; retail</div>
+            <ul class="feat-list">
+              <li>Multi-section website + product/service catalog</li>
+              <li>Online booking or instant quote calculator</li>
+              <li>Light &amp; Dark mode + On-Page SEO setup</li>
+              <li>Custom domain connection + 30-day support</li>
+            </ul>
+          </div>
+          <button class="cta-btn" style="width:100%;justify-content:center" onclick="pickPlan('Business Growth ($449)')">Request Growth</button>
+        </div>
+        <div class="price-card">
+          <div>
+            <h4>Custom Portal &amp; Billing</h4>
+            <div class="price-tag">$699</div>
+            <div class="price-sub">For showrooms, clinics, wholesalers &amp; agencies</div>
+            <ul class="feat-list">
+              <li>Full business website + custom admin portal</li>
+              <li>PDF Invoice / E-Billing &amp; client tracking</li>
+              <li>Priority WhatsApp &amp; email support</li>
+              <li>Complete source code handover</li>
+            </ul>
+          </div>
+          <button class="cta-btn" style="width:100%;justify-content:center" onclick="pickPlan('Custom Portal & Billing ($699)')">Request Custom</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="container">
+      <div class="sec-head">
+        <h3>Simple 4-Step Delivery Process</h3>
+        <p>Clear communication from day one until your site goes live.</p>
+      </div>
+      <div class="proc-grid">
+        <div class="step"><div class="step-n">1</div><h4>Discovery</h4><p style="font-size:13px;color:var(--muted);margin-top:6px">Share your business goals via WhatsApp or Email.</p></div>
+        <div class="step"><div class="step-n">2</div><h4>Live Preview</h4><p style="font-size:13px;color:var(--muted);margin-top:6px">Review a working live demo hosted on our preview link.</p></div>
+        <div class="step"><div class="step-n">3</div><h4>Refinements</h4><p style="font-size:13px;color:var(--muted);margin-top:6px">We fine-tune copy, colors, and features to perfection.</p></div>
+        <div class="step"><div class="step-n">4</div><h4>Launch</h4><p style="font-size:13px;color:var(--muted);margin-top:6px">Go live on your domain with full code ownership.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="sec-head">
+        <h3>Let's Build Your Website</h3>
+        <p>Message us directly for a free homepage concept or project quote.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="c-box">
+          <h4 style="margin-bottom:16px;font-size:18px">Direct Contact</h4>
+          <div class="info-row"><span style="font-size:20px">💬</span><div><div style="font-size:12px;color:var(--muted)">WhatsApp / Phone</div><a href="https://wa.me/919818523112" target="_blank" style="font-weight:700;color:var(--teal)">+91 98185 23112</a></div></div>
+          <div class="info-row"><span style="font-size:20px">✉️</span><div><div style="font-size:12px;color:var(--muted)">Email</div><a href="mailto:gulshan.bodarwar@outlook.com" style="font-weight:700;color:var(--blue)">gulshan.bodarwar@outlook.com</a></div></div>
+          <div class="info-row"><span style="font-size:20px">🌍</span><div><div style="font-size:12px;color:var(--muted)">Time Zones Served</div><div style="font-weight:600">USA • UK • Australia • Dubai (UAE)</div></div></div>
+        </div>
+        <form class="c-box" onsubmit="sendContactWA(event)">
+          <div class="f-grid">
+            <input type="text" id="cName" class="f-inp" required placeholder="Your Name" />
+            <input type="email" id="cEmail" class="f-inp" required placeholder="Your Email" />
+          </div>
+          <div class="f-grid">
+            <input type="text" id="cBiz" class="f-inp" required placeholder="Business Type / Selected Plan" />
+            <input type="text" id="cLoc" class="f-inp" placeholder="Country / City (e.g. Dubai, London, Texas)" />
+          </div>
+          <textarea id="cMsg" class="f-inp" rows="4" placeholder="Briefly describe what you need (e.g. booking site, catalog, redesign)..."></textarea>
+          <div class="f-acts">
+            <button type="submit" class="wa-btn">💬 Send on WhatsApp</button>
+            <button type="button" class="sec-btn" style="padding:11px 18px;font-size:14px" onclick="sendContactEmail()">✉️ Send via Email</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-brand">
+        <span class="footer-logo">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true">
+            <polygon points="50,6 63,34 50,50 37,34" fill="#06b6d4"/><polygon points="88,28 69,50 50,50 63,34" fill="#8b5cf6"/>
+            <polygon points="88,72 63,66 50,50 69,50" fill="#f59e0b"/><polygon points="50,94 37,66 50,50 63,66" fill="#ec4899"/>
+            <polygon points="12,72 31,50 50,50 37,66" fill="#2563eb"/><polygon points="12,28 37,34 50,50 31,50" fill="#10b981"/>
+          </svg>
+        </span>
+        <strong><span class="aws-a">A</span><span class="aws-w">W</span><span class="aws-s">S</span> • Anipriya Web Solutions</strong>
+      </div>
+      <p>© <span id="yr"></span> Anipriya Web Solutions. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <button class="wa-float" onclick="window.open('https://wa.me/919818523112?text='+encodeURIComponent('Hi Anipriya Web Solutions, I would like to discuss a website project.'),'_blank')" title="Chat on WhatsApp">💬</button>
+
+  <script>
+    const WA_NUM = "919818523112";
+    const EMAIL = "gulshan.bodarwar@outlook.com";
+    const SERVICES = [
+      {ic:"💇",t:"Luxury Salons, Spas & Clinics",d:"Sleek booking websites with service menus, galleries, and instant WhatsApp appointment requests.",f:["Online appointment inquiry","Service & price menu","Mobile-first luxury aesthetic"]},
+      {ic:"🏢",t:"Real Estate & Property Agencies",d:"High-converting property showcases built for agents and developers in Dubai, UK, US & Australia.",f:["Property gallery & map embeds","Viewing request forms","Direct buyer lead capture"]},
+      {ic:"💍",t:"Jewellers & Boutique Retail",d:"Elegant digital catalogs and showroom websites with custom inquiry and e-billing support.",f:["High-res product collections","Festive & seasonal promos","Direct order & quote links"]},
+      {ic:"🏛️",t:"Event Venues & Hospitality",d:"Showcase banquet halls, wedding venues, and catering packages with seamless date availability requests.",f:["Event date booking forms","Venue & decor galleries","Package comparison cards"]},
+      {ic:"🏗️",t:"Contractors, Trades & Local Services",d:"Clean, trust-building websites for builders, plumbers, HVAC, electricians, and home services.",f:["Instant quote estimator","Before/after project gallery","Click-to-call & WhatsApp"]},
+      {ic:"⚖️",t:"Law Firms, Consultants & B2B",d:"Authoritative corporate websites designed to establish credibility and book consultations.",f:["Practice areas & credentials","Confidential inquiry forms","Fast, SEO-ready structure"]}
+    ];
+
+    document.getElementById("svcGrid").innerHTML = SERVICES.map(s => `
+      <div class="card">
+        <div><div class="icon-box">${s.ic}</div><h4>${s.t}</h4><p>${s.d}</p><ul class="feat-list">${s.f.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+        <button class="card-btn" onclick="pickPlan('${s.t.replace(/'/g,"\\'")}')">Request Quote →</button>
+      </div>`).join("");
+
+    function toggleTheme(){
+      const h = document.documentElement;
+      const n = h.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      h.setAttribute("data-theme", n);
+      document.getElementById("themeBtn").textContent = n === "dark" ? "☀️" : "🌙";
+    }
+    function calcEst(){
+      let t = parseInt(document.getElementById("estType").value, 10);
+      if(document.getElementById("adSeo").checked) t += 75;
+      if(document.getElementById("adBook").checked) t += 100;
+      if(document.getElementById("adBrand").checked) t += 80;
+      if(document.getElementById("adFast").checked) t += 120;
+      document.getElementById("estOut").textContent = "$" + t.toLocaleString("en-US");
+      return t;
+    }
+    function sendEstWA(){
+      const t = calcEst();
+      const sel = document.getElementById("estType");
+      const msg = `Hi Anipriya Web Solutions! I'm interested in "${sel.options[sel.selectedIndex].text}". Estimated budget: $${t}.`;
+      window.open(`https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+    function pickPlan(name){
+      document.getElementById("cBiz").value = name;
+      document.getElementById("contact").scrollIntoView({behavior:"smooth"});
+    }
+    function sendContactWA(e){
+      e.preventDefault();
+      const msg = `Hi Anipriya Web Solutions!\nName: ${cName.value}\nEmail: ${cEmail.value}\nProject: ${cBiz.value}\nLocation: ${cLoc.value||'-'}\nDetails: ${cMsg.value||'Website inquiry'}`;
+      window.open(`https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+    function sendContactEmail(){
+      const sub = encodeURIComponent("Website Inquiry - " + (cBiz.value || "Anipriya Web Solutions"));
+      const body = encodeURIComponent(`Name: ${cName.value}\nEmail: ${cEmail.value}\nLocation: ${cLoc.value}\nDetails: ${cMsg.value}`);
+      window.location.href = `mailto:${EMAIL}?subject=${sub}&body=${body}`;
+    }
+    document.getElementById("yr").textContent = new Date().getFullYear();
+    calcEst();
+  </script>
+</body>
+</html>
