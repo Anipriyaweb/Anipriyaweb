@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anipriya Web Solutions | Owner Admin & Multi-Currency Billing (INR/USD/GBP/AED)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpolygon%20points%3D%2250%2C50%2041.5%2C35.3%2050.0%2C6.0%2058.5%2C35.3%22%20fill%3D%22%2306b6d4%22/%3E%3Cpolygon%20points%3D%2250%2C50%2045.0%2C41.3%2050.0%2C21.0%2055.0%2C41.3%22%20fill%3D%22%2338bdf8%22%20opacity%3D%220.88%22/%3E%3Cpolygon%20points%3D%2250%2C50%2058.5%2C35.3%2088.1%2C28.0%2067.0%2C50.0%22%20fill%3D%22%237c3aed%22/%3E%3Cpolygon%20points%3D%2250%2C50%2055.0%2C41.3%2075.1%2C35.5%2060.0%2C50.0%22%20fill%3D%22%23a855f7%22%20opacity%3D%220.88%22/%3E%3Cpolygon%20points%3D%2250%2C50%2067.0%2C50.0%2088.1%2C72.0%2058.5%2C64.7%22%20fill%3D%22%23ea580c%22/%3E%3Cpolygon%20points%3D%2250%2C50%2060.0%2C50.0%2075.1%2C64.5%2055.0%2C58.7%22%20fill%3D%22%23fbbf24%22%20opacity%3D%220.88%22/%3E%3Cpolygon%20points%3D%2250%2C50%2058.5%2C64.7%2050.0%2C94.0%2041.5%2C64.7%22%20fill%3D%22%23db2777%22/%3E%3Cpolygon%20points%3D%2250%2C50%2055.0%2C58.7%2050.0%2C79.0%2045.0%2C58.7%22%20fill%3D%22%23f472b6%22%20opacity%3D%220.88%22/%3E%3Cpolygon%20points%3D%2250%2C50%2041.5%2C64.7%2011.9%2C72.0%2033.0%2C50.0%22%20fill%3D%22%232563eb%22/%3E%3Cpolygon%20points%3D%2250%2C50%2045.0%2C58.7%2024.9%2C64.5%2040.0%2C50.0%22%20fill%3D%22%2360a5fa%22%20opacity%3D%220.88%22/%3E%3Cpolygon%20points%3D%2250%2C50%2033.0%2C50.0%2011.9%2C28.0%2041.5%2C35.3%22%20fill%3D%22%23059669%22/%3E%3Cpolygon%20points%3D%2250%2C50%2040.0%2C50.0%2024.9%2C35.5%2045.0%2C41.3%22%20fill%3D%22%2334d399%22%20opacity%3D%220.88%22/%3E%3Cpolygon%20points%3D%2272.0%2C11.9%2061.1%2C21.1%2069.5%2C25.9%22%20fill%3D%22%238b5cf6%22/%3E%3Cpolygon%20points%3D%2294.0%2C50.0%2080.6%2C45.2%2080.6%2C54.8%22%20fill%3D%22%23ec4899%22/%3E%3Cpolygon%20points%3D%2272.0%2C88.1%2069.5%2C74.1%2061.1%2C78.9%22%20fill%3D%22%23f59e0b%22/%3E%3Cpolygon%20points%3D%2228.0%2C88.1%2038.9%2C78.9%2030.5%2C74.1%22%20fill%3D%22%238b5cf6%22/%3E%3Cpolygon%20points%3D%226.0%2C50.0%2019.4%2C54.8%2019.4%2C45.2%22%20fill%3D%22%2306b6d4%22/%3E%3Cpolygon%20points%3D%2228.0%2C11.9%2030.5%2C25.9%2038.9%2C21.1%22%20fill%3D%22%2310b981%22/%3E%3C/svg%3E" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js" defer crossorigin="anonymous"></script>
+  <style>
+    :root{
+      --bg-main:#0b1120;--bg-secondary:#0f172a;--bg-card:rgba(30,41,59,.62);
+      --border-color:rgba(148,163,184,.18);--text-primary:#f8fafc;--text-secondary:#94a3b8;
+      --accent-blue:#38bdf8;--accent-teal:#14b8a6;--accent-green:#16a34a;--accent-red:#ea4335;
+      --btn-grad:linear-gradient(135deg,#2563eb 0%,#06b6d4 55%,#14b8a6 100%);
+      --nav-bg:rgba(11,17,32,.94);--input-bg:rgba(15,23,42,.88);
+      --shadow:0 12px 32px rgba(0,0,0,.35)
+    }
+    [data-theme="light"]{
+      --bg-main:#f8fafc;--bg-secondary:#ffffff;--bg-card:#ffffff;
+      --border-color:#e2e8f0;--text-primary:#0f172a;--text-secondary:#475569;
+      --accent-blue:#0284c7;--accent-teal:#0d9488;
+      --nav-bg:rgba(255,255,255,.95);--input-bg:#f8fafc;
+      --shadow:0 10px 28px rgba(15,23,42,.08)
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background:var(--bg-main);color:var(--text-primary);line-height:1.6;min-height:100vh}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1260px;margin:0 auto;padding:0 20px}
+    header{position:sticky;top:0;z-index:1000;background:var(--nav-bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--border-color)}
+    .nav-wrap{display:flex;align-items:center;justify-content:space-between;min-height:78px;gap:16px;padding:8px 0}
+    .brand{display:flex;align-items:center;gap:14px}
+    .brand-logo{width:52px;height:52px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+    .brand-logo svg,.brand-logo img{width:100%;height:100%;object-fit:contain;display:block}
+    .brand-text{display:flex;flex-direction:column;justify-content:center}
+    .brand-text h1{font-size:20px;font-weight:900;line-height:1.12;letter-spacing:.4px;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+    .brand-anipriya{background:linear-gradient(90deg,#06b6d4 0%,#a855f7 52%,#f97316 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:.6px}
+    .brand-websol{color:var(--text-primary);font-weight:900;letter-spacing:.3px}
+    .brand-text span.tag{font-size:12.5px;color:var(--text-secondary);display:block;margin-top:2px;font-weight:500}
+    .nav-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .pill-btn{background:var(--bg-card);border:1px solid var(--border-color);color:var(--text-primary);padding:8px 13px;border-radius:10px;font-size:12.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+    .pill-btn:hover{border-color:var(--accent-blue)}
+    .cta-btn{background:var(--btn-grad);color:#fff;border:none;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+    .wa-btn{background:var(--accent-green);color:#fff;border:none;padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+    .gmail-btn{background:#ea4335;color:#fff;border:none;padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+    .gmail-btn:hover{background:#d33426}
+    .sec-btn{background:var(--input-bg);color:var(--text-primary);border:1px solid var(--border-color);padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+    .bill-btn{background:rgba(56,189,248,.14);color:var(--accent-blue);border:1px solid rgba(56,189,248,.4);padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer}
+    .del-btn{background:rgba(220,38,38,.12);color:#f87171;border:1px solid rgba(220,38,38,.35);padding:6px 10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer}
+    .quick-toggle{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+    .qt-btn{padding:6px 12px;border-radius:8px;font-size:12px;font-weight:700;border:1px solid var(--border-color);background:var(--input-bg);color:var(--text-secondary);cursor:pointer}
+    .qt-btn.active{background:rgba(20,184,166,.18);border-color:var(--accent-teal);color:var(--accent-teal)}
+    main{padding:28px 0 60px}
+    .card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
+    .login-wrap{max-width:440px;margin:48px auto;text-align:center}
+    .pin-field-wrap{position:relative;margin-bottom:14px}
+    .pin-toggle{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-secondary);cursor:pointer;font-size:12px;font-weight:700;padding:4px 8px}
+    .alert{padding:11px 14px;border-radius:10px;font-size:13px;margin-bottom:16px;border:1px solid transparent;display:none}
+    .alert.show{display:block}
+    .alert-err{background:rgba(220,38,38,.14);border-color:rgba(220,38,38,.45);color:#f87171}
+    .alert-ok{background:rgba(22,163,74,.14);border-color:rgba(22,163,74,.45);color:#4ade80}
+    .tab-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px;border-bottom:1px solid var(--border-color);padding-bottom:14px}
+    .tab-btn{background:var(--bg-card);border:1px solid var(--border-color);color:var(--text-secondary);padding:10px 18px;border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer}
+    .tab-btn.active{background:var(--btn-grad);color:#fff;border-color:transparent}
+    .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+    .kpi-card{background:var(--bg-card);border:1px solid var(--border-color);border-top:3px solid var(--accent-blue);border-radius:14px;padding:16px}
+    .kpi-label{font-size:12px;color:var(--text-secondary);font-weight:700}
+    .kpi-val{font-size:26px;font-weight:800;margin-top:4px}
+    .input{width:100%;padding:9px 12px;border-radius:9px;background:var(--input-bg);border:1px solid var(--border-color);color:var(--text-primary);font-size:13px;outline:none}
+    .input:focus{border-color:var(--accent-blue)}
+    .field-lbl{display:block;font-size:11.5px;font-weight:700;color:var(--text-secondary);margin-bottom:4px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+    .form-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px}
+    .form-grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}
+    .form-grid-5{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:10px;margin-bottom:10px}
+    .billing-layout{display:grid;grid-template-columns:1.05fr 1.1fr;gap:22px;align-items:start}
+    .bill-sec-title{font-size:13.5px;font-weight:800;color:var(--accent-blue);margin:14px 0 8px;padding-top:12px;border-top:1px solid var(--border-color)}
+    .bill-sec-title:first-child{margin-top:0;padding-top:0;border-top:none}
+    .item-head-row,.item-row{display:grid;grid-template-columns:2.4fr 1fr .7fr 1fr auto;gap:8px;align-items:center}
+    .item-head-row{font-size:11px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;margin-bottom:6px}
+    .item-row{margin-bottom:8px}
+    .lead-item{background:var(--input-bg);border:1px solid var(--border-color);border-radius:14px;padding:16px;margin-bottom:12px}
+    .lead-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center}
+    .lead-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .disc-inline{display:flex;gap:6px}
+    .disc-inline select{width:70px;flex-shrink:0}
+    /* Printable Invoice Paper */
+    .invoice-paper{background:#fff;color:#0f172a;border-radius:14px;overflow:hidden;border:1px solid #cbd5e1;font-size:12.5px;line-height:1.45}
+    .inv-accent-bar{height:7px;background:linear-gradient(90deg,#0f5156 0%,#0891b2 55%,#14b8a6 100%)}
+    .inv-inner{padding:24px}
+    .inv-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding-bottom:14px;margin-bottom:14px;border-bottom:1.5px solid #e2e8f0}
+    .inv-brand-row{display:flex;align-items:center;gap:12px}
+    .inv-logo-box{width:58px;height:58px;border-radius:12px;border:1px solid #e2e8f0;padding:4px;background:#ffffff;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+    .inv-logo-box svg,.inv-logo-box img{width:100%;height:100%;object-fit:contain;display:block}
+    .inv-brand-name{font-size:17.5px;font-weight:900;letter-spacing:.3px;line-height:1.15}
+    .inv-brand-anipriya{background:linear-gradient(90deg,#06b6d4 0%,#a855f7 52%,#f97316 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .inv-badge{display:inline-block;background:#0f5156;color:#fff;font-size:10.5px;font-weight:800;padding:5px 12px;border-radius:6px;margin-bottom:6px}
+    .inv-kpi-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+    .inv-kpi{border-radius:10px;padding:10px 12px;border:1px solid #e2e8f0;background:#f8fafc}
+    .inv-kpi-lbl{font-size:10px;font-weight:800;text-transform:uppercase;color:#64748b}
+    .inv-kpi-num{font-size:15px;font-weight:900;font-family:monospace;color:#0f172a;margin-top:2px}
+    .inv-parties{display:grid;grid-template-columns:1.1fr .9fr;gap:12px;margin-bottom:14px}
+    .inv-box{border:1px solid #cbd5e1;border-radius:10px;overflow:hidden}
+    .inv-box-head{background:#f1f5f9;border-bottom:1px solid #cbd5e1;padding:6px 12px;font-size:10.5px;font-weight:800;text-transform:uppercase;color:#0f5156}
+    .inv-box-body{padding:10px 12px;font-size:11.8px}
+    .inv-table{width:100%;border-collapse:collapse;margin-bottom:12px}
+    .inv-table th{background:#0f5156;color:#fff;padding:8px;font-size:10.5px;text-align:left}
+    .inv-table td{padding:8px;border-bottom:1px solid #e2e8f0;font-size:11.5px}
+    .inv-table th.r,.inv-table td.r{text-align:right;font-family:monospace}
+    .inv-words{background:#f8fafc;border-left:4px solid #0f5156;padding:7px 12px;margin-bottom:14px;font-size:11.5px}
+    .inv-totals-wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .inv-totals{width:255px;border:1px solid #cbd5e1;border-radius:9px;overflow:hidden;margin-left:auto}
+    .inv-tot-row{display:flex;justify-content:space-between;padding:6px 12px;font-size:11.8px;border-bottom:1px solid #e2e8f0}
+    .inv-tot-row.grand{background:#0f5156;color:#fff;font-weight:900;font-size:13px}
+    .saved-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12.5px}
+    .saved-table th,.saved-table td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--border-color)}
+    .hidden{display:none!important}
+    @media(max-width:1060px){.billing-layout{grid-template-columns:1fr}}
+    @media(max-width:800px){.kpi-grid,.form-grid,.form-grid-3,.form-grid-4,.form-grid-5,.inv-parties,.inv-kpi-strip{grid-template-columns:1fr}.brand-text h1{font-size:16.5px}}
+    @media print{
+      header,.no-print,#loginView,#inquiriesTab,#settingsTab,#savedBillsCard,#globalAlert,.tab-bar{display:none!important}
+      body{background:#fff!important;color:#000!important}
+      .billing-layout{display:block!important}
+      #billEditorCard{display:none!important}
+      #dashView,#billingTab{display:block!important}
+      .invoice-paper{border:none!important;box-shadow:none!important}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">
+        <div class="brand-logo" id="headerLogoBox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <polygon points="50,50 41.5,35.3 50.0,6.0 58.5,35.3" fill="#06b6d4"/>
+  <polygon points="50,50 45.0,41.3 50.0,21.0 55.0,41.3" fill="#38bdf8" opacity="0.88"/>
+  <polygon points="50,50 58.5,35.3 88.1,28.0 67.0,50.0" fill="#7c3aed"/>
+  <polygon points="50,50 55.0,41.3 75.1,35.5 60.0,50.0" fill="#a855f7" opacity="0.88"/>
+  <polygon points="50,50 67.0,50.0 88.1,72.0 58.5,64.7" fill="#ea580c"/>
+  <polygon points="50,50 60.0,50.0 75.1,64.5 55.0,58.7" fill="#fbbf24" opacity="0.88"/>
+  <polygon points="50,50 58.5,64.7 50.0,94.0 41.5,64.7" fill="#db2777"/>
+  <polygon points="50,50 55.0,58.7 50.0,79.0 45.0,58.7" fill="#f472b6" opacity="0.88"/>
+  <polygon points="50,50 41.5,64.7 11.9,72.0 33.0,50.0" fill="#2563eb"/>
+  <polygon points="50,50 45.0,58.7 24.9,64.5 40.0,50.0" fill="#60a5fa" opacity="0.88"/>
+  <polygon points="50,50 33.0,50.0 11.9,28.0 41.5,35.3" fill="#059669"/>
+  <polygon points="50,50 40.0,50.0 24.9,35.5 45.0,41.3" fill="#34d399" opacity="0.88"/>
+  <polygon points="72.0,11.9 61.1,21.1 69.5,25.9" fill="#8b5cf6"/>
+  <polygon points="94.0,50.0 80.6,45.2 80.6,54.8" fill="#ec4899"/>
+  <polygon points="72.0,88.1 69.5,74.1 61.1,78.9" fill="#f59e0b"/>
+  <polygon points="28.0,88.1 38.9,78.9 30.5,74.1" fill="#8b5cf6"/>
+  <polygon points="6.0,50.0 19.4,54.8 19.4,45.2" fill="#06b6d4"/>
+  <polygon points="28.0,11.9 30.5,25.9 38.9,21.1" fill="#10b981"/>
+</svg></div>
+        <div class="brand-text">
+          <h1><span class="brand-anipriya">ANIPRIYA</span><span class="brand-websol">WEB SOLUTIONS</span></h1>
+          <span class="tag">वेबसाइट एवं डिजिटल ग्रोथ पार्टनर · एडमिन पोर्टल</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a href="index.html" class="pill-btn">← Live Website देखें</a>
+        <button type="button" class="pill-btn" id="themeBtn">Light</button>
+        <button type="button" class="pill-btn hidden" id="logoutBtn">🔒 Lock / Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div id="globalAlert" class="alert"></div>
+
+      <!-- Secure Owner PIN Login -->
+      <section id="loginView" class="login-wrap">
+        <div class="card">
+          <div style="width:72px;height:72px;margin:0 auto 12px" id="loginLogoBox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <polygon points="50,50 41.5,35.3 50.0,6.0 58.5,35.3" fill="#06b6d4"/>
+  <polygon points="50,50 45.0,41.3 50.0,21.0 55.0,41.3" fill="#38bdf8" opacity="0.88"/>
+  <polygon points="50,50 58.5,35.3 88.1,28.0 67.0,50.0" fill="#7c3aed"/>
+  <polygon points="50,50 55.0,41.3 75.1,35.5 60.0,50.0" fill="#a855f7" opacity="0.88"/>
+  <polygon points="50,50 67.0,50.0 88.1,72.0 58.5,64.7" fill="#ea580c"/>
+  <polygon points="50,50 60.0,50.0 75.1,64.5 55.0,58.7" fill="#fbbf24" opacity="0.88"/>
+  <polygon points="50,50 58.5,64.7 50.0,94.0 41.5,64.7" fill="#db2777"/>
+  <polygon points="50,50 55.0,58.7 50.0,79.0 45.0,58.7" fill="#f472b6" opacity="0.88"/>
+  <polygon points="50,50 41.5,64.7 11.9,72.0 33.0,50.0" fill="#2563eb"/>
+  <polygon points="50,50 45.0,58.7 24.9,64.5 40.0,50.0" fill="#60a5fa" opacity="0.88"/>
+  <polygon points="50,50 33.0,50.0 11.9,28.0 41.5,35.3" fill="#059669"/>
+  <polygon points="50,50 40.0,50.0 24.9,35.5 45.0,41.3" fill="#34d399" opacity="0.88"/>
+  <polygon points="72.0,11.9 61.1,21.1 69.5,25.9" fill="#8b5cf6"/>
+  <polygon points="94.0,50.0 80.6,45.2 80.6,54.8" fill="#ec4899"/>
+  <polygon points="72.0,88.1 69.5,74.1 61.1,78.9" fill="#f59e0b"/>
+  <polygon points="28.0,88.1 38.9,78.9 30.5,74.1" fill="#8b5cf6"/>
+  <polygon points="6.0,50.0 19.4,54.8 19.4,45.2" fill="#06b6d4"/>
+  <polygon points="28.0,11.9 30.5,25.9 38.9,21.1" fill="#10b981"/>
+</svg></div>
+          <div style="font-size:12px;font-weight:800;color:var(--accent-teal);margin-bottom:6px">SECURE OWNER ADMIN ACCESS</div>
+          <h2 style="margin-bottom:8px">Anipriya Admin Login</h2>
+          <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:18px">वेबसाइट की प्राइसिंग बदलने, कस्टमर लीड्स देखने और ओरिजिनल लोगो के साथ INR / USD / GBP / AED इनवॉइस व कोटेशन बनाने के लिए Owner PIN डालें।</p>
+          <div class="pin-field-wrap">
+            <input type="password" id="pinInput" class="input" placeholder="Enter Owner PIN (Default: 2026)" style="text-align:center;font-size:16px;letter-spacing:3px;padding-right:58px" autocomplete="off" />
+            <button type="button" class="pin-toggle" id="togglePinVis">Show</button>
+          </div>
+          <button type="button" id="loginBtn" class="cta-btn" style="width:100%;padding:12px">Unlock Admin Portal →</button>
+          <p id="lockMsg" style="font-size:12px;color:#f87171;margin-top:10px;display:none"></p>
+          <p style="font-size:12px;color:var(--text-secondary);margin-top:12px">Default PIN: <strong>2026</strong> (लॉगिन के बाद Settings में जाकर मजबूत PIN सेट करें · 5 गलत कोशिश पर 30s लॉक)</p>
+        </div>
+      </section>
+
+      <!-- Authenticated Dashboard -->
+      <section id="dashView" class="hidden">
+        <div class="tab-bar">
+          <button type="button" class="tab-btn active" data-tab="billing">1. Invoice &amp; Quotation Maker (INR / USD / GBP / AED)</button>
+          <button type="button" class="tab-btn" data-tab="settings">2. Live Website Price, Logo &amp; Security Control</button>
+          <button type="button" class="tab-btn" data-tab="inquiries">3. Website Inquiries (Leads)</button>
+        </div>
+
+        <!-- TAB 1: MULTI-CURRENCY BILLING & QUOTATION -->
+        <div id="billingTab">
+          <div class="billing-layout">
+            <div class="card no-print" id="billEditorCard">
+              <div class="bill-sec-title">1. Quick Mode, Document Type &amp; Currency</div>
+
+              <!-- Quick GST / Non-GST / Quotation Mode Buttons -->
+              <div class="quick-toggle">
+                <button type="button" class="qt-btn active" id="modeGstBtn">✓ GST Tax Invoice (18%)</button>
+                <button type="button" class="qt-btn" id="modeNonGstBtn">Non-GST Bill (0% Tax)</button>
+                <button type="button" class="qt-btn" id="modeQuoteBtn">Quotation / Estimate (QTN)</button>
+              </div>
+
+              <div class="form-grid-3">
+                <div>
+                  <label class="field-lbl">Document Type</label>
+                  <select id="docType" class="input">
+                    <option value="TAX INVOICE (GST)">Tax Invoice (GST)</option>
+                    <option value="BILL OF SUPPLY">Bill of Supply (Non-GST)</option>
+                    <option value="QUOTATION / ESTIMATE">Quotation / Estimate</option>
+                    <option value="COMMERCIAL INVOICE">Commercial Invoice (US/UK/UAE)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-lbl">Currency</label>
+                  <select id="invCurrency" class="input">
+                    <option value="INR">₹ INR (Indian Rupee)</option>
+                    <option value="USD">$ USD (US Dollar)</option>
+                    <option value="GBP">£ GBP (British Pound)</option>
+                    <option value="AED">AED (UAE Dirham)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-lbl">Payment Status</label>
+                  <select id="invStatus" class="input">
+                    <option value="Pending">Pending</option>
+                    <option value="Quotation Sent">Quotation Sent</option>
+                    <option value="Advance Received">Advance Received</option>
+                    <option value="Paid">Paid</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-grid-3">
+                <div>
+                  <label class="field-lbl" id="docNoLabel">Invoice / Quotation No.</label>
+                  <input type="text" id="invNo" class="input" />
+                </div>
+                <div>
+                  <label class="field-lbl">Date</label>
+                  <input type="date" id="invDate" class="input" />
+                </div>
+                <div>
+                  <label class="field-lbl">Due / Valid Until</label>
+                  <input type="date" id="invDue" class="input" />
+                </div>
+              </div>
+
+              <div class="bill-sec-title">2. Client Details (Bill To)</div>
+              <div class="form-grid">
+                <div><label class="field-lbl">Client / Company Name *</label><input type="text" id="clName" class="input" placeholder="e.g. Apex Tech LLC / Sharma Electronics" /></div>
+                <div><label class="field-lbl">Phone / WhatsApp</label><input type="tel" id="clPhone" class="input" placeholder="+91 / +1 / +44 ..." /></div>
+              </div>
+              <div class="form-grid">
+                <div><label class="field-lbl">Client Email (for Gmail Send)</label><input type="email" id="clEmail" class="input" placeholder="client@company.com" /></div>
+                <div><label class="field-lbl">Client GSTIN / VAT / Tax ID</label><input type="text" id="clGstin" class="input" placeholder="Optional" /></div>
+              </div>
+              <div style="margin-bottom:10px"><label class="field-lbl">Client Address / Country</label><input type="text" id="clAddr" class="input" placeholder="City, State, Country" /></div>
+
+              <div class="bill-sec-title" style="display:flex;justify-content:space-between;align-items:center">
+                <span>3. Services / Line Items (कस्टमाइज़ेबल प्राइसिंग)</span>
+                <button type="button" id="addItemBtn" class="sec-btn" style="padding:5px 10px;font-size:11.5px">+ Add Item</button>
+              </div>
+              <div class="item-head-row">
+                <span>Description</span><span>HSN/SAC</span><span>Qty</span><span>Rate</span><span></span>
+              </div>
+              <div id="lineItemsEditor"></div>
+
+              <div class="form-grid-4" style="margin-top:12px">
+                <div>
+                  <label class="field-lbl">Tax Type</label>
+                  <select id="invTaxType" class="input">
+                    <option value="cgst_sgst">CGST + SGST</option>
+                    <option value="igst">IGST</option>
+                    <option value="vat">UK/UAE VAT</option>
+                    <option value="sales_tax">US Sales Tax</option>
+                    <option value="none">No Tax (0%)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-lbl">Tax Rate (%)</label>
+                  <input type="number" id="invGstRate" class="input" min="0" max="50" value="18" />
+                </div>
+                <div>
+                  <label class="field-lbl">Discount (₹ / %)</label>
+                  <div class="disc-inline">
+                    <input type="number" id="invDiscount" class="input" min="0" value="0" />
+                    <select id="invDiscountMode" class="input">
+                      <option value="flat">Flat</option>
+                      <option value="pct">%</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label class="field-lbl">Advance Paid</label>
+                  <input type="number" id="invAdvance" class="input" min="0" value="0" />
+                </div>
+              </div>
+
+              <div class="bill-sec-title">4. Payment Details &amp; Notes</div>
+              <div class="form-grid">
+                <div><label class="field-lbl">Your GSTIN / Tax ID</label><input type="text" id="coGstin" class="input" placeholder="Optional for Export/Non-GST" /></div>
+                <div><label class="field-lbl">Payment Info (UPI / PayPal / Wise / Bank)</label><input type="text" id="coPayInfo" class="input" placeholder="e.g. UPI: anipriya@upi | Wise / PayPal" /></div>
+              </div>
+              <div>
+                <label class="field-lbl">Terms &amp; Notes</label>
+                <textarea id="invNotes" class="input" rows="2">Thank you for choosing Anipriya Web Solutions. Prices are customized as per project scope.</textarea>
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">
+                <button type="button" id="downloadPdfBtn" class="cta-btn">⬇ Download PDF (With Star Logo)</button>
+                <button type="button" id="gmailInvBtn" class="gmail-btn">✉ Send via Gmail</button>
+                <button type="button" id="waInvBtn" class="wa-btn">WhatsApp</button>
+                <button type="button" id="printInvBtn" class="sec-btn">Print</button>
+                <button type="button" id="saveInvBtn" class="sec-btn">Save</button>
+                <button type="button" id="resetInvBtn" class="pill-btn">New</button>
+              </div>
+            </div>
+
+            <!-- Live Printable Preview WITH FULL STAR + OUTER SPARKS LOGO -->
+            <div>
+              <div class="invoice-paper" id="invoicePaper">
+                <div class="inv-accent-bar"></div>
+                <div class="inv-inner">
+                  <div class="inv-top">
+                    <div class="inv-brand-row">
+                      <div class="inv-logo-box" id="pvLogoBox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <polygon points="50,50 41.5,35.3 50.0,6.0 58.5,35.3" fill="#06b6d4"/>
+  <polygon points="50,50 45.0,41.3 50.0,21.0 55.0,41.3" fill="#38bdf8" opacity="0.88"/>
+  <polygon points="50,50 58.5,35.3 88.1,28.0 67.0,50.0" fill="#7c3aed"/>
+  <polygon points="50,50 55.0,41.3 75.1,35.5 60.0,50.0" fill="#a855f7" opacity="0.88"/>
+  <polygon points="50,50 67.0,50.0 88.1,72.0 58.5,64.7" fill="#ea580c"/>
+  <polygon points="50,50 60.0,50.0 75.1,64.5 55.0,58.7" fill="#fbbf24" opacity="0.88"/>
+  <polygon points="50,50 58.5,64.7 50.0,94.0 41.5,64.7" fill="#db2777"/>
+  <polygon points="50,50 55.0,58.7 50.0,79.0 45.0,58.7" fill="#f472b6" opacity="0.88"/>
+  <polygon points="50,50 41.5,64.7 11.9,72.0 33.0,50.0" fill="#2563eb"/>
+  <polygon points="50,50 45.0,58.7 24.9,64.5 40.0,50.0" fill="#60a5fa" opacity="0.88"/>
+  <polygon points="50,50 33.0,50.0 11.9,28.0 41.5,35.3" fill="#059669"/>
+  <polygon points="50,50 40.0,50.0 24.9,35.5 45.0,41.3" fill="#34d399" opacity="0.88"/>
+  <polygon points="72.0,11.9 61.1,21.1 69.5,25.9" fill="#8b5cf6"/>
+  <polygon points="94.0,50.0 80.6,45.2 80.6,54.8" fill="#ec4899"/>
+  <polygon points="72.0,88.1 69.5,74.1 61.1,78.9" fill="#f59e0b"/>
+  <polygon points="28.0,88.1 38.9,78.9 30.5,74.1" fill="#8b5cf6"/>
+  <polygon points="6.0,50.0 19.4,54.8 19.4,45.2" fill="#06b6d4"/>
+  <polygon points="28.0,11.9 30.5,25.9 38.9,21.1" fill="#10b981"/>
+</svg></div>
+                      <div>
+                        <div class="inv-brand-name"><span class="inv-brand-anipriya">ANIPRIYA</span> WEB SOLUTIONS</div>
+                        <div style="font-size:11px;color:#475569;font-weight:600">वेबसाइट एवं डिजिटल ग्रोथ पार्टनर</div>
+                        <div style="font-size:10.8px;color:#475569" id="pvCoMeta">+91 83840 16508 · Anipriyaweb@gmail.com</div>
+                        <div style="font-size:10.8px;color:#0f5156;font-weight:700" id="pvCoGstin"></div>
+                      </div>
+                    </div>
+                    <div style="text-align:right">
+                      <div class="inv-badge" id="pvDocBadge">TAX INVOICE (GST)</div>
+                      <div style="font-weight:900;font-family:monospace" id="pvInvNo"></div>
+                      <div style="font-size:11px;color:#475569" id="pvInvDate"></div>
+                    </div>
+                  </div>
+
+                  <div class="inv-kpi-strip">
+                    <div class="inv-kpi"><div class="inv-kpi-lbl">Total Amount</div><div class="inv-kpi-num" id="pvKpiTotal">₹0</div></div>
+                    <div class="inv-kpi"><div class="inv-kpi-lbl">Advance / Paid</div><div class="inv-kpi-num" id="pvKpiPaid">₹0</div></div>
+                    <div class="inv-kpi"><div class="inv-kpi-lbl">Balance Due</div><div class="inv-kpi-num" id="pvKpiDue">₹0</div></div>
+                  </div>
+
+                  <div class="inv-parties">
+                    <div class="inv-box">
+                      <div class="inv-box-head">Bill To / Client</div>
+                      <div class="inv-box-body" id="pvClientBody"></div>
+                    </div>
+                    <div class="inv-box">
+                      <div class="inv-box-head">Payment &amp; Currency Info</div>
+                      <div class="inv-box-body" id="pvPayBody"></div>
+                    </div>
+                  </div>
+
+                  <table class="inv-table">
+                    <thead>
+                      <tr>
+                        <th>#</th><th>Description / Service</th><th>HSN/SAC</th><th>Qty</th><th class="r">Rate</th><th class="r">Amount</th>
+                      </tr>
+                    </thead>
+                    <tbody id="pvItemsBody"></tbody>
+                  </table>
+
+                  <div class="inv-words" id="pvAmountWords"></div>
+
+                  <div class="inv-totals-wrap">
+                    <div style="flex:1;min-width:180px;font-size:11px;color:#334155">
+                      <strong style="color:#0f5156">Terms &amp; Notes:</strong>
+                      <div id="pvNotes" style="margin-top:4px;white-space:pre-line"></div>
+                    </div>
+                    <div class="inv-totals" id="pvTotalsBox"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card no-print" id="savedBillsCard" style="margin-top:22px">
+            <h3 style="font-size:16px;font-weight:800">Saved Invoices &amp; Quotations</h3>
+            <div style="overflow-x:auto">
+              <table class="saved-table">
+                <thead><tr><th>Doc No.</th><th>Type</th><th>Client</th><th>Currency</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody id="savedBillsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: LIVE WEBSITE PRICE, LOGO & CONTENT CONTROL -->
+        <div id="settingsTab" class="hidden">
+          <div class="card">
+            <h3 style="font-size:18px;font-weight:800;margin-bottom:6px">Live Website Price, Logo &amp; Security Editor</h3>
+            <p style="font-size:13px;color:var(--text-secondary);margin-bottom:18px">यहाँ से आप अपनी वेबसाइट (<code>index.html</code>) के INR, USD, GBP और AED प्राइस, डिस्काउंट बैनर, कंपनी लोगो और Admin PIN कभी भी अपडेट कर सकते हैं।</p>
+
+            <div class="bill-sec-title">1. Package Prices (INR ₹ / USD $ / GBP £ / AED) — Full Flexibility</div>
+            <div class="form-grid-5">
+              <div><label class="field-lbl">Package</label><input class="input" value="Starter Website" disabled /></div>
+              <div><label class="field-lbl">INR (₹)</label><input type="number" id="pStarterINR" class="input" /></div>
+              <div><label class="field-lbl">USD ($)</label><input type="number" id="pStarterUSD" class="input" /></div>
+              <div><label class="field-lbl">GBP (£)</label><input type="number" id="pStarterGBP" class="input" /></div>
+              <div><label class="field-lbl">AED</label><input type="number" id="pStarterAED" class="input" /></div>
+            </div>
+            <div class="form-grid-5">
+              <div><label class="field-lbl">Package</label><input class="input" value="Professional + Booking" disabled /></div>
+              <div><label class="field-lbl">INR (₹)</label><input type="number" id="pGrowthINR" class="input" /></div>
+              <div><label class="field-lbl">USD ($)</label><input type="number" id="pGrowthUSD" class="input" /></div>
+              <div><label class="field-lbl">GBP (£)</label><input type="number" id="pGrowthGBP" class="input" /></div>
+              <div><label class="field-lbl">AED</label><input type="number" id="pGrowthAED" class="input" /></div>
+            </div>
+            <div class="form-grid-5">
+              <div><label class="field-lbl">Package</label><input class="input" value="Website + Billing Portal" disabled /></div>
+              <div><label class="field-lbl">INR (₹)</label><input type="number" id="pBillingINR" class="input" /></div>
+              <div><label class="field-lbl">USD ($)</label><input type="number" id="pBillingUSD" class="input" /></div>
+              <div><label class="field-lbl">GBP (£)</label><input type="number" id="pBillingGBP" class="input" /></div>
+              <div><label class="field-lbl">AED</label><input type="number" id="pBillingAED" class="input" /></div>
+            </div>
+
+            <div class="bill-sec-title">2. Company Logo (Default: Original Anipriya Star + Sparks Logo)</div>
+            <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px">
+              <div class="inv-logo-box" id="settingsLogoPreview" style="width:62px;height:62px"></div>
+              <div style="flex:1;min-width:220px">
+                <label class="field-lbl">Optional: Upload Custom Logo (PNG/JPG/SVG)</label>
+                <input type="file" id="logoUploadInput" accept="image/*" class="input" style="padding:6px" />
+              </div>
+              <button type="button" id="resetLogoBtn" class="sec-btn">Use Original Anipriya Star Logo</button>
+            </div>
+
+            <div class="bill-sec-title">3. Top Offer Banner, Contact &amp; Admin PIN</div>
+            <div class="form-grid">
+              <div><label class="field-lbl">Top Offer / Announcement Banner</label><input type="text" id="cfgBanner" class="input" /></div>
+              <div><label class="field-lbl">Show Banner on Website?</label><select id="cfgBannerActive" class="input"><option value="true">Yes (Show Live)</option><option value="false">No (Hide)</option></select></div>
+            </div>
+            <div class="form-grid-3">
+              <div><label class="field-lbl">Display Phone</label><input type="text" id="cfgPhone" class="input" /></div>
+              <div><label class="field-lbl">WhatsApp Digits (with country code)</label><input type="text" id="cfgWa" class="input" /></div>
+              <div><label class="field-lbl">Business Email</label><input type="email" id="cfgEmail" class="input" /></div>
+            </div>
+            <div class="form-grid">
+              <div><label class="field-lbl">Business Tagline / Regions</label><input type="text" id="cfgAddr" class="input" /></div>
+              <div><label class="field-lbl">Change Owner Admin PIN (4-12 chars)</label><input type="text" id="cfgPin" class="input" placeholder="e.g. 2026" /></div>
+            </div>
+
+            <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+              <button type="button" id="saveSiteCfgBtn" class="cta-btn">Save &amp; Publish Live to Website</button>
+              <button type="button" id="resetSiteCfgBtn" class="sec-btn">Reset Default Prices</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: WEBSITE INQUIRIES (LEADS) -->
+        <div id="inquiriesTab" class="hidden">
+          <div class="kpi-grid">
+            <div class="kpi-card"><div class="kpi-label">Total Inquiries</div><div class="kpi-val" id="kTotal">0</div></div>
+            <div class="kpi-card"><div class="kpi-label">New Leads</div><div class="kpi-val" id="kNew">0</div></div>
+            <div class="kpi-card"><div class="kpi-label">In Progress</div><div class="kpi-val" id="kProg">0</div></div>
+            <div class="kpi-card"><div class="kpi-label">Completed</div><div class="kpi-val" id="kDone">0</div></div>
+          </div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+              <h3 style="font-size:17px;font-weight:800">Website Inquiries &amp; Quotation Requests</h3>
+              <button type="button" id="refreshLeadsBtn" class="pill-btn">Refresh Leads</button>
+            </div>
+            <div id="leadsList"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const CONFIG_KEY = "anipriya_site_config_v1";
+    const LEADS_KEY = "anipriya_leads_v1";
+    const INVOICES_KEY = "anipriya_global_invoices_v1";
+    const PIN_KEY = "anipriya_admin_pin_v1";
+    const LOGO_KEY = "anipriya_custom_logo_v1";
+
+    const ORIGINAL_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <polygon points="50,50 41.5,35.3 50.0,6.0 58.5,35.3" fill="#06b6d4"/>
+  <polygon points="50,50 45.0,41.3 50.0,21.0 55.0,41.3" fill="#38bdf8" opacity="0.88"/>
+  <polygon points="50,50 58.5,35.3 88.1,28.0 67.0,50.0" fill="#7c3aed"/>
+  <polygon points="50,50 55.0,41.3 75.1,35.5 60.0,50.0" fill="#a855f7" opacity="0.88"/>
+  <polygon points="50,50 67.0,50.0 88.1,72.0 58.5,64.7" fill="#ea580c"/>
+  <polygon points="50,50 60.0,50.0 75.1,64.5 55.0,58.7" fill="#fbbf24" opacity="0.88"/>
+  <polygon points="50,50 58.5,64.7 50.0,94.0 41.5,64.7" fill="#db2777"/>
+  <polygon points="50,50 55.0,58.7 50.0,79.0 45.0,58.7" fill="#f472b6" opacity="0.88"/>
+  <polygon points="50,50 41.5,64.7 11.9,72.0 33.0,50.0" fill="#2563eb"/>
+  <polygon points="50,50 45.0,58.7 24.9,64.5 40.0,50.0" fill="#60a5fa" opacity="0.88"/>
+  <polygon points="50,50 33.0,50.0 11.9,28.0 41.5,35.3" fill="#059669"/>
+  <polygon points="50,50 40.0,50.0 24.9,35.5 45.0,41.3" fill="#34d399" opacity="0.88"/>
+  <polygon points="72.0,11.9 61.1,21.1 69.5,25.9" fill="#8b5cf6"/>
+  <polygon points="94.0,50.0 80.6,45.2 80.6,54.8" fill="#ec4899"/>
+  <polygon points="72.0,88.1 69.5,74.1 61.1,78.9" fill="#f59e0b"/>
+  <polygon points="28.0,88.1 38.9,78.9 30.5,74.1" fill="#8b5cf6"/>
+  <polygon points="6.0,50.0 19.4,54.8 19.4,45.2" fill="#06b6d4"/>
+  <polygon points="28.0,11.9 30.5,25.9 38.9,21.1" fill="#10b981"/>
+</svg>`;
+
+    const DEFAULT_CONFIG = {
+      phone: "+91 83840 16508",
+      waDigits: "918384016508",
+      email: "Anipriyaweb@gmail.com",
+      address: "वेबसाइट एवं डिजिटल ग्रोथ पार्टनर",
+      bannerText: "Global Launch Offer: Custom Websites & Multi-Currency Billing in INR, USD, GBP & AED!",
+      bannerActive: true,
+      packages: {
+        starter: { nameHi: "स्टार्टर पैकेज", nameEn: "Starter Website", descHi: "छोटी दुकान और नए बिज़नेस के लिए", descEn: "Ideal for small businesses & startups", prices: { INR: 3999, USD: 99, GBP: 79, AED: 365 }, features: ["Mobile-Friendly Responsive Design", "Direct WhatsApp & Voice Inquiry Form", "Fast Loading & Basic SEO", "Free Setup Guidance"] },
+        growth: { nameHi: "प्रोफेशनल पैकेज", nameEn: "Professional + Booking", descHi: "बढ़ते बिज़नेस, शोरूम व एजेंसी के लिए", descEn: "Best for growing agencies, showrooms & clinics", popular: true, prices: { INR: 6999, USD: 199, GBP: 159, AED: 730 }, features: ["Everything in Starter", "Product Catalogue / Booking System", "Bilingual / Multi-Currency Support", "Google Map & Advanced SEO"] },
+        billing: { nameHi: "वेबसाइट + बिलिंग सिस्टम", nameEn: "Website + Billing Portal", descHi: "कंपनियों के लिए वेबसाइट + GST/USD/GBP इनवॉइसिंग", descEn: "Complete website + multi-currency invoicing & admin", prices: { INR: 11999, USD: 349, GBP: 279, AED: 1280 }, features: ["Complete Business Website", "Owner Admin & Leads Dashboard", "GST / Non-GST / Quotation PDF Maker", "1-Click Gmail & WhatsApp Sharing"] }
+      }
+    };
+
+    const $ = id => document.getElementById(id);
+    let invoiceItems = [{ desc: "Custom Business Website Design & Setup", hsn: "998314", qty: 1, rate: 6999 }];
+    let failedAttempts = 0;
+    let lockUntil = 0;
+    let inactivityTimer = null;
+
+    function showAlert(msg, kind = "ok") {
+      const box = $("globalAlert");
+      box.className = "alert show " + (kind === "err" ? "alert-err" : "alert-ok");
+      box.textContent = msg;
+      setTimeout(() => box.classList.remove("show"), 4500);
+    }
+
+    function getActiveLogoMarkup() {
+      const custom = localStorage.getItem(LOGO_KEY);
+      if (custom) return `<img src="${custom}" alt="Anipriya Web Solutions Logo" />`;
+      return ORIGINAL_SVG;
+    }
+
+    function applyLogoEverywhere() {
+      const markup = getActiveLogoMarkup();
+      ["headerLogoBox", "loginLogoBox", "pvLogoBox", "settingsLogoPreview"].forEach(id => {
+        if ($(id)) $(id).innerHTML = markup;
+      });
+    }
+
+    // Crisp 320x320 PNG render of the full star + outer sparks logo for jsPDF
+    function getLogoPngDataUrl() {
+      return new Promise((resolve) => {
+        const custom = localStorage.getItem(LOGO_KEY);
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        const renderToPng = (revokeUrl) => {
+          const canvas = document.createElement("canvas");
+          canvas.width = 320;
+          canvas.height = 320;
+          const ctx = canvas.getContext("2d");
+          ctx.clearRect(0, 0, 320, 320);
+          ctx.drawImage(img, 0, 0, 320, 320);
+          if (revokeUrl) URL.revokeObjectURL(revokeUrl);
+          resolve(canvas.toDataURL("image/png"));
+        };
+        img.onerror = () => resolve(null);
+        if (custom) {
+          img.onload = () => renderToPng(null);
+          img.src = custom;
+        } else {
+          const svgBlob = new Blob([ORIGINAL_SVG], { type: "image/svg+xml;charset=utf-8" });
+          const url = URL.createObjectURL(svgBlob);
+          img.onload = () => renderToPng(url);
+          img.src = url;
+        }
+      });
+    }
+
+    function fmtMoney(amount, curr) {
+      const n = Number(amount) || 0;
+      if (curr === "USD") return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      if (curr === "GBP") return "£" + n.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      if (curr === "AED") return "AED " + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return "₹" + n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function numberToWords(num, curr) {
+      const n = Math.round(Math.max(0, Number(num) || 0));
+      const unit = curr === "USD" ? "US Dollars" : curr === "GBP" ? "British Pounds" : curr === "AED" ? "UAE Dirhams" : "Indian Rupees";
+      if (n === 0) return "Zero " + unit + " Only";
+      const ones = ["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen"];
+      const tens = ["","","Twenty","Thirty","Forty","Fifty","Sixty","Seventy","Eighty","Ninety"];
+      const two = x => x < 20 ? ones[x] : tens[Math.floor(x/10)] + (x%10 ? " " + ones[x%10] : "");
+      const three = x => (Math.floor(x/100) ? ones[Math.floor(x/100)] + " Hundred " : "") + (x%100 ? two(x%100) : "");
+      let rem = n, parts = [];
+      if (curr === "INR") {
+        const cr = Math.floor(rem/10000000); rem %= 10000000;
+        const lk = Math.floor(rem/100000); rem %= 100000;
+        const th = Math.floor(rem/1000); rem %= 1000;
+        if (cr) parts.push(two(cr) + " Crore");
+        if (lk) parts.push(two(lk) + " Lakh");
+        if (th) parts.push(two(th) + " Thousand");
+        if (rem) parts.push(three(rem));
+      } else {
+        const mil = Math.floor(rem/1000000); rem %= 1000000;
+        const th = Math.floor(rem/1000); rem %= 1000;
+        if (mil) parts.push(three(mil) + " Million");
+        if (th) parts.push(three(th) + " Thousand");
+        if (rem) parts.push(three(rem));
+      }
+      return unit + " " + parts.join(" ").trim() + " Only";
+    }
+
+    function todayIso() { return new Date().toISOString().slice(0, 10); }
+    function getPrefixForDocType(dt) {
+      if (dt.includes("QUOTATION")) return "QTN";
+      if (dt.includes("SUPPLY")) return "BOS";
+      return "INV";
+    }
+    function makeDocNo(dt) {
+      const prefix = getPrefixForDocType(dt || $("docType").value);
+      return `${prefix}-${todayIso().replace(/-/g, "")}-${Math.floor(100 + Math.random()*900)}`;
+    }
+
+    // Security: PIN Auth + Bruteforce Cooldown + 30 min Auto-Lock
+    function getPin() { return localStorage.getItem(PIN_KEY) || "2026"; }
+    function resetInactivity() {
+      clearTimeout(inactivityTimer);
+      if (sessionStorage.getItem("anipriya_unlocked") === "1") {
+        inactivityTimer = setTimeout(() => {
+          lockPortal();
+          showAlert("30 मिनट की निष्क्रियता के कारण सुरक्षा के लिए Admin Portal लॉक हो गया है।", "err");
+        }, 30 * 60 * 1000);
+      }
+    }
+    ["click", "keydown", "mousemove"].forEach(ev => document.addEventListener(ev, resetInactivity));
+
+    function unlock() {
+      $("loginView").classList.add("hidden");
+      $("dashView").classList.remove("hidden");
+      $("logoutBtn").classList.remove("hidden");
+      applyLogoEverywhere();
+      loadSiteConfigToForm();
+      renderLeads();
+      renderLineItemsEditor();
+      renderInvoicePreview();
+      renderSavedBills();
+      resetInactivity();
+    }
+    function lockPortal() {
+      sessionStorage.removeItem("anipriya_unlocked");
+      $("dashView").classList.add("hidden");
+      $("logoutBtn").classList.add("hidden");
+      $("loginView").classList.remove("hidden");
+      $("pinInput").value = "";
+    }
+
+    $("togglePinVis").addEventListener("click", () => {
+      const inp = $("pinInput");
+      const show = inp.type === "password";
+      inp.type = show ? "text" : "password";
+      $("togglePinVis").textContent = show ? "Hide" : "Show";
+    });
+
+    $("loginBtn").addEventListener("click", () => {
+      const now = Date.now();
+      if (now < lockUntil) {
+        const secs = Math.ceil((lockUntil - now) / 1000);
+        $("lockMsg").style.display = "block";
+        $("lockMsg").textContent = `बहुत ज़्यादा गलत प्रयास! कृपया ${secs} सेकंड बाद प्रयास करें।`;
+        return;
+      }
+      if ($("pinInput").value.trim() === getPin()) {
+        failedAttempts = 0;
+        $("lockMsg").style.display = "none";
+        sessionStorage.setItem("anipriya_unlocked", "1");
+        unlock();
+      } else {
+        failedAttempts++;
+        if (failedAttempts >= 5) {
+          lockUntil = Date.now() + 30000;
+          failedAttempts = 0;
+          $("lockMsg").style.display = "block";
+          $("lockMsg").textContent = "5 गलत प्रयास! सुरक्षा के लिए 30 सेकंड के लिए लॉक किया गया।";
+        } else {
+          showAlert(`गलत PIN! (${5 - failedAttempts} प्रयास शेष · Default: 2026)`, "err");
+        }
+      }
+    });
+    $("pinInput").addEventListener("keydown", e => { if (e.key === "Enter") $("loginBtn").click(); });
+    $("logoutBtn").addEventListener("click", lockPortal);
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const t = btn.dataset.tab;
+        $("billingTab").classList.toggle("hidden", t !== "billing");
+        $("settingsTab").classList.toggle("hidden", t !== "settings");
+        $("inquiriesTab").classList.toggle("hidden", t !== "inquiries");
+        if (t === "inquiries") renderLeads();
+      });
+    });
+
+    // Theme
+    $("themeBtn").addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      $("themeBtn").textContent = next === "dark" ? "Light" : "Dark";
+    });
+
+    // Quick Billing Modes
+    function setQuickMode(mode) {
+      ["modeGstBtn", "modeNonGstBtn", "modeQuoteBtn"].forEach(id => $(id).classList.remove("active"));
+      if (mode === "gst") {
+        $("modeGstBtn").classList.add("active");
+        $("docType").value = "TAX INVOICE (GST)";
+        $("invTaxType").value = "cgst_sgst";
+        $("invGstRate").value = "18";
+        $("docNoLabel").textContent = "Invoice No.";
+        $("invNo").value = makeDocNo("TAX INVOICE (GST)");
+      } else if (mode === "nongst") {
+        $("modeNonGstBtn").classList.add("active");
+        $("docType").value = "BILL OF SUPPLY";
+        $("invTaxType").value = "none";
+        $("invGstRate").value = "0";
+        $("docNoLabel").textContent = "Bill No. (Non-GST)";
+        $("invNo").value = makeDocNo("BILL OF SUPPLY");
+      } else if (mode === "quote") {
+        $("modeQuoteBtn").classList.add("active");
+        $("docType").value = "QUOTATION / ESTIMATE";
+        $("invStatus").value = "Quotation Sent";
+        $("docNoLabel").textContent = "Quotation No.";
+        $("invNo").value = makeDocNo("QUOTATION / ESTIMATE");
+      }
+      renderInvoicePreview();
+    }
+    $("modeGstBtn").addEventListener("click", () => setQuickMode("gst"));
+    $("modeNonGstBtn").addEventListener("click", () => setQuickMode("nongst"));
+    $("modeQuoteBtn").addEventListener("click", () => setQuickMode("quote"));
+
+    $("docType").addEventListener("change", () => {
+      const dt = $("docType").value;
+      const curNo = $("invNo").value;
+      const expectedPrefix = getPrefixForDocType(dt);
+      if (/^(INV|QTN|BOS|ANP)-/.test(curNo)) {
+        $("invNo").value = curNo.replace(/^(INV|QTN|BOS|ANP)-/, expectedPrefix + "-");
+      }
+      $("docNoLabel").textContent = dt.includes("QUOTATION") ? "Quotation No." : "Invoice / Doc No.";
+      if (dt === "BILL OF SUPPLY") {
+        $("invTaxType").value = "none";
+        $("invGstRate").value = "0";
+      }
+      renderInvoicePreview();
+    });
+
+    // Logo Upload / Reset
+    $("logoUploadInput").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        localStorage.setItem(LOGO_KEY, reader.result);
+        applyLogoEverywhere();
+        showAlert("Custom logo updated on Admin & Invoice!", "ok");
+      };
+      reader.readAsDataURL(file);
+    });
+    $("resetLogoBtn").addEventListener("click", () => {
+      localStorage.removeItem(LOGO_KEY);
+      $("logoUploadInput").value = "";
+      applyLogoEverywhere();
+      showAlert("Original Anipriya Star + Sparks Logo restored!", "ok");
+    });
+
+    // Site Config Editor
+    function loadSiteConfig() {
+      try {
+        const s = JSON.parse(localStorage.getItem(CONFIG_KEY) || "null");
+        if (!s) return JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+        const merged = Object.assign(JSON.parse(JSON.stringify(DEFAULT_CONFIG)), s);
+        ["starter","growth","billing"].forEach(k => {
+          merged.packages[k].prices = Object.assign({}, DEFAULT_CONFIG.packages[k].prices, (s.packages && s.packages[k] && s.packages[k].prices) || {});
+        });
+        return merged;
+      } catch { return JSON.parse(JSON.stringify(DEFAULT_CONFIG)); }
+    }
+    function loadSiteConfigToForm() {
+      const c = loadSiteConfig();
+      $("pStarterINR").value = c.packages.starter.prices.INR;
+      $("pStarterUSD").value = c.packages.starter.prices.USD;
+      $("pStarterGBP").value = c.packages.starter.prices.GBP;
+      $("pStarterAED").value = c.packages.starter.prices.AED;
+      $("pGrowthINR").value = c.packages.growth.prices.INR;
+      $("pGrowthUSD").value = c.packages.growth.prices.USD;
+      $("pGrowthGBP").value = c.packages.growth.prices.GBP;
+      $("pGrowthAED").value = c.packages.growth.prices.AED;
+      $("pBillingINR").value = c.packages.billing.prices.INR;
+      $("pBillingUSD").value = c.packages.billing.prices.USD;
+      $("pBillingGBP").value = c.packages.billing.prices.GBP;
+      $("pBillingAED").value = c.packages.billing.prices.AED;
+      $("cfgBanner").value = c.bannerText || "";
+      $("cfgBannerActive").value = String(!!c.bannerActive);
+      $("cfgPhone").value = c.phone || "";
+      $("cfgWa").value = c.waDigits || "";
+      $("cfgEmail").value = c.email || "";
+      $("cfgAddr").value = c.address || "";
+      $("cfgPin").value = getPin();
+    }
+    $("saveSiteCfgBtn").addEventListener("click", () => {
+      const c = loadSiteConfig();
+      c.packages.starter.prices = { INR: Number($("pStarterINR").value)||0, USD: Number($("pStarterUSD").value)||0, GBP: Number($("pStarterGBP").value)||0, AED: Number($("pStarterAED").value)||0 };
+      c.packages.growth.prices = { INR: Number($("pGrowthINR").value)||0, USD: Number($("pGrowthUSD").value)||0, GBP: Number($("pGrowthGBP").value)||0, AED: Number($("pGrowthAED").value)||0 };
+      c.packages.billing.prices = { INR: Number($("pBillingINR").value)||0, USD: Number($("pBillingUSD").value)||0, GBP: Number($("pBillingGBP").value)||0, AED: Number($("pBillingAED").value)||0 };
+      c.bannerText = $("cfgBanner").value.trim();
+      c.bannerActive = $("cfgBannerActive").value === "true";
+      c.phone = $("cfgPhone").value.trim();
+      c.waDigits = $("cfgWa").value.replace(/\D/g, "");
+      c.email = $("cfgEmail").value.trim();
+      c.address = $("cfgAddr").value.trim();
+      localStorage.setItem(CONFIG_KEY, JSON.stringify(c));
+      if ($("cfgPin").value.trim().length >= 4) localStorage.setItem(PIN_KEY, $("cfgPin").value.trim());
+      renderInvoicePreview();
+      showAlert("वेबसाइट की प्राइसिंग, डिटेल्स और सुरक्षा सेटिंग्स सेव हो गई हैं!", "ok");
+    });
+    $("resetSiteCfgBtn").addEventListener("click", () => {
+      localStorage.setItem(CONFIG_KEY, JSON.stringify(DEFAULT_CONFIG));
+      loadSiteConfigToForm();
+      showAlert("Default prices restored.", "ok");
+    });
+
+    // Leads Management
+    function renderLeads() {
+      const leads = JSON.parse(localStorage.getItem(LEADS_KEY) || "[]");
+      $("kTotal").textContent = leads.length;
+      $("kNew").textContent = leads.filter(l => l.status === "new").length;
+      $("kProg").textContent = leads.filter(l => l.status === "in_progress").length;
+      $("kDone").textContent = leads.filter(l => l.status === "completed").length;
+      const list = $("leadsList");
+      list.innerHTML = "";
+      if (!leads.length) {
+        list.innerHTML = `<div style="text-align:center;padding:30px;color:var(--text-secondary)">अभी कोई कस्टमर इंक्वायरी नहीं आई है। वेबसाइट (index.html) के फॉर्म से टेस्ट इंक्वायरी भेजें।</div>`;
+        return;
+      }
+      leads.forEach((l, idx) => {
+        const card = document.createElement("div");
+        card.className = "lead-item";
+        const c = l.currency || "INR";
+        card.innerHTML = `
+          <div class="lead-top">
+            <div>
+              <strong>${l.customerName}</strong> <span style="color:var(--accent-blue);font-family:monospace;font-size:12px">${l.orderRef}</span>
+              <div style="font-size:12.5px;color:var(--text-secondary)">${l.customerPhone} ${l.customerEmail ? "· " + l.customerEmail : ""}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <strong style="font-family:monospace">${fmtMoney(l.totalAmount, c)} (${c})</strong>
+              <select class="input" style="width:auto;padding:5px 8px" data-idx="${idx}">
+                <option value="new" ${l.status==="new"?"selected":""}>New</option>
+                <option value="in_progress" ${l.status==="in_progress"?"selected":""}>In Progress</option>
+                <option value="completed" ${l.status==="completed"?"selected":""}>Completed</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:8px;font-size:13px"><strong>${l.itemsSummary}</strong><div style="color:var(--text-secondary)">${l.notes || ""}</div></div>
+          <div class="lead-actions">
+            <button type="button" class="bill-btn">Create ${c} Quotation / Invoice</button>
+            <a class="wa-btn" target="_blank" href="https://wa.me/${String(l.customerPhone).replace(/\D/g,"")}?text=${encodeURIComponent("Hello " + l.customerName + ", thanks for contacting Anipriya Web Solutions regarding " + l.itemsSummary)}">WhatsApp Reply</a>
+            ${l.customerEmail ? `<a class="gmail-btn" target="_blank" href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(l.customerEmail)}&su=${encodeURIComponent("Re: Inquiry - Anipriya Web Solutions")}&body=${encodeURIComponent("Hello " + l.customerName + ",\n\nThank you for your inquiry regarding " + l.itemsSummary + ".\n\nBest regards,\nAnipriya Web Solutions")}">Gmail Reply</a>` : ""}
+            <button type="button" class="del-btn">Delete</button>
+          </div>
+        `;
+        card.querySelector("select").addEventListener("change", (e) => {
+          leads[idx].status = e.target.value;
+          localStorage.setItem(LEADS_KEY, JSON.stringify(leads));
+          renderLeads();
+        });
+        card.querySelector(".bill-btn").addEventListener("click", () => {
+          $("invCurrency").value = c;
+          setQuickMode("quote");
+          $("invTaxType").value = c === "INR" ? "cgst_sgst" : "none";
+          $("invGstRate").value = c === "INR" ? "18" : "0";
+          $("clName").value = l.customerName || "";
+          $("clPhone").value = l.customerPhone || "";
+          $("clEmail").value = l.customerEmail || "";
+          invoiceItems = [{ desc: l.itemsSummary || "Website Service", hsn: "998314", qty: 1, rate: Number(l.totalAmount) || 0 }];
+          renderLineItemsEditor();
+          renderInvoicePreview();
+          document.querySelector('.tab-btn[data-tab="billing"]').click();
+          showAlert("Client details & currency (" + c + ") loaded into Quotation/Billing Maker!", "ok");
+        });
+        card.querySelector(".del-btn").addEventListener("click", () => {
+          leads.splice(idx, 1);
+          localStorage.setItem(LEADS_KEY, JSON.stringify(leads));
+          renderLeads();
+        });
+        list.appendChild(card);
+      });
+    }
+    $("refreshLeadsBtn").addEventListener("click", renderLeads);
+
+    // Billing Engine
+    function computeTotals() {
+      const subtotal = invoiceItems.reduce((s, it) => s + (Math.max(0, Number(it.qty)||0) * Math.max(0, Number(it.rate)||0)), 0);
+      const rawDisc = Math.max(0, Number($("invDiscount").value)||0);
+      const discMode = $("invDiscountMode").value;
+      const discount = discMode === "pct" ? Math.min(subtotal, (subtotal * Math.min(100, rawDisc)) / 100) : Math.min(subtotal, rawDisc);
+      const taxable = Math.max(0, subtotal - discount);
+      const taxType = $("invTaxType").value;
+      const taxRate = taxType === "none" ? 0 : Math.max(0, Number($("invGstRate").value)||0);
+      const taxAmount = (taxable * taxRate) / 100;
+      const grandTotal = taxable + taxAmount;
+      const advance = $("invStatus").value === "Paid" ? grandTotal : Math.max(0, Number($("invAdvance").value)||0);
+      const due = Math.max(0, grandTotal - advance);
+      return { subtotal, discount, rawDisc, discMode, taxable, taxType, taxRate, taxAmount, grandTotal, advance, due };
+    }
+
+    function renderLineItemsEditor() {
+      const host = $("lineItemsEditor");
+      host.innerHTML = "";
+      invoiceItems.forEach((it, idx) => {
+        const row = document.createElement("div");
+        row.className = "item-row";
+        row.innerHTML = `
+          <input class="input" value="${it.desc.replace(/"/g,'&quot;')}" placeholder="Service description" />
+          <input class="input" value="${it.hsn}" placeholder="HSN/SAC" />
+          <input class="input" type="number" min="1" value="${it.qty}" />
+          <input class="input" type="number" min="0" value="${it.rate}" />
+          <button type="button" class="del-btn">×</button>
+        `;
+        const inputs = row.querySelectorAll("input");
+        inputs[0].addEventListener("input", e => { invoiceItems[idx].desc = e.target.value; renderInvoicePreview(); });
+        inputs[1].addEventListener("input", e => { invoiceItems[idx].hsn = e.target.value; renderInvoicePreview(); });
+        inputs[2].addEventListener("input", e => { invoiceItems[idx].qty = Number(e.target.value)||0; renderInvoicePreview(); });
+        inputs[3].addEventListener("input", e => { invoiceItems[idx].rate = Number(e.target.value)||0; renderInvoicePreview(); });
+        row.querySelector("button").addEventListener("click", () => {
+          if (invoiceItems.length <= 1) return;
+          invoiceItems.splice(idx, 1);
+          renderLineItemsEditor();
+          renderInvoicePreview();
+        });
+        host.appendChild(row);
+      });
+    }
+
+    function renderInvoicePreview() {
+      const curr = $("invCurrency").value;
+      const t = computeTotals();
+      const siteCfg = loadSiteConfig();
+      $("pvCoMeta").textContent = `${siteCfg.phone} · ${siteCfg.email}`;
+      $("pvCoGstin").textContent = $("coGstin").value.trim() ? "Tax ID / GSTIN: " + $("coGstin").value.trim() : "International & Pan-India Web Services";
+      $("pvDocBadge").textContent = $("docType").value + " (" + curr + ")";
+      $("pvInvNo").textContent = $("invNo").value || "INV-DRAFT";
+      $("pvInvDate").textContent = "Date: " + ($("invDate").value || todayIso());
+
+      $("pvKpiTotal").textContent = fmtMoney(t.grandTotal, curr);
+      $("pvKpiPaid").textContent = fmtMoney(t.advance, curr);
+      $("pvKpiDue").textContent = fmtMoney(t.due, curr);
+
+      $("pvClientBody").innerHTML = `
+        <div style="font-weight:800;font-size:13.5px;margin-bottom:4px">${$("clName").value.trim() || "Client / Business Name"}</div>
+        <div>Phone: ${$("clPhone").value.trim() || "—"}</div>
+        ${$("clEmail").value.trim() ? `<div>Email: ${$("clEmail").value.trim()}</div>` : ""}
+        ${$("clAddr").value.trim() ? `<div>Address: ${$("clAddr").value.trim()}</div>` : ""}
+        ${$("clGstin").value.trim() ? `<div>Tax ID/GSTIN: ${$("clGstin").value.trim()}</div>` : ""}
+      `;
+      $("pvPayBody").innerHTML = `
+        <div><strong>Currency:</strong> ${curr}</div>
+        <div><strong>Status:</strong> ${$("invStatus").value}</div>
+        <div><strong>Due / Valid Until:</strong> ${$("invDue").value || todayIso()}</div>
+        ${$("coPayInfo").value.trim() ? `<div style="margin-top:6px;padding:5px 8px;background:#ecfeff;border:1px solid #67e8f9;border-radius:6px;font-family:monospace;font-size:11px"><strong>Pay To:</strong> ${$("coPayInfo").value.trim()}</div>` : ""}
+      `;
+
+      $("pvItemsBody").innerHTML = invoiceItems.map((it, i) => `
+        <tr>
+          <td>${i+1}</td>
+          <td>${it.desc || "Service"}</td>
+          <td>${it.hsn || "998314"}</td>
+          <td>${it.qty}</td>
+          <td class="r">${fmtMoney(it.rate, curr)}</td>
+          <td class="r">${fmtMoney((it.qty||0)*(it.rate||0), curr)}</td>
+        </tr>
+      `).join("");
+
+      $("pvAmountWords").innerHTML = `<strong>Amount in Words:</strong> ${numberToWords(t.grandTotal, curr)}`;
+      $("pvNotes").textContent = $("invNotes").value.trim();
+
+      let taxHtml = "";
+      if (t.taxRate > 0) {
+        if (t.taxType === "cgst_sgst") {
+          taxHtml = `<div class="inv-tot-row"><span>CGST (${t.taxRate/2}%)</span><span>${fmtMoney(t.taxAmount/2, curr)}</span></div>
+                     <div class="inv-tot-row"><span>SGST (${t.taxRate/2}%)</span><span>${fmtMoney(t.taxAmount/2, curr)}</span></div>`;
+        } else {
+          const lbl = t.taxType === "vat" ? "VAT" : t.taxType === "sales_tax" ? "Sales Tax" : "IGST";
+          taxHtml = `<div class="inv-tot-row"><span>${lbl} (${t.taxRate}%)</span><span>${fmtMoney(t.taxAmount, curr)}</span></div>`;
+        }
+      }
+      const discLbl = t.discMode === "pct" ? `Discount (${t.rawDisc}%)` : "Discount";
+      $("pvTotalsBox").innerHTML = `
+        <div class="inv-tot-row"><span>Subtotal</span><span>${fmtMoney(t.subtotal, curr)}</span></div>
+        ${t.discount > 0 ? `<div class="inv-tot-row"><span>${discLbl}</span><span>- ${fmtMoney(t.discount, curr)}</span></div>` : ""}
+        ${taxHtml}
+        <div class="inv-tot-row grand"><span>Grand Total</span><span>${fmtMoney(t.grandTotal, curr)}</span></div>
+      `;
+    }
+
+    function renderSavedBills() {
+      const saved = JSON.parse(localStorage.getItem(INVOICES_KEY) || "[]");
+      const tbody = $("savedBillsBody");
+      tbody.innerHTML = "";
+      if (!saved.length) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--text-secondary)">No saved invoices or quotations yet.</td></tr>`;
+        return;
+      }
+      saved.forEach((b, idx) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${b.invNo}</td><td>${b.docType}</td><td>${b.clName}</td><td><strong>${b.curr}</strong></td>
+          <td>${fmtMoney(b.grandTotal, b.curr)}</td><td>${b.invStatus}</td>
+          <td style="display:flex;gap:6px"><button type="button" class="sec-btn" style="padding:4px 8px;font-size:11px">Open</button><button type="button" class="del-btn">Del</button></td>
+        `;
+        tr.querySelector(".sec-btn").addEventListener("click", () => {
+          $("invNo").value = b.invNo; $("docType").value = b.docType; $("invCurrency").value = b.curr;
+          $("invDate").value = b.invDate; $("invDue").value = b.invDue; $("invStatus").value = b.invStatus;
+          $("clName").value = b.clName; $("clPhone").value = b.clPhone; $("clEmail").value = b.clEmail;
+          $("clGstin").value = b.clGstin; $("clAddr").value = b.clAddr;
+          $("invTaxType").value = b.taxType; $("invGstRate").value = b.taxRate;
+          $("invDiscount").value = b.rawDisc !== undefined ? b.rawDisc : b.discount;
+          $("invDiscountMode").value = b.discMode || "flat";
+          $("invAdvance").value = b.advance;
+          $("invNotes").value = b.notes;
+          invoiceItems = b.items.map(x => ({...x}));
+          renderLineItemsEditor(); renderInvoicePreview();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        tr.querySelector(".del-btn").addEventListener("click", () => {
+          saved.splice(idx, 1);
+          localStorage.setItem(INVOICES_KEY, JSON.stringify(saved));
+          renderSavedBills();
+        });
+        tbody.appendChild(tr);
+      });
+    }
+
+    // PDF Generator WITH FULL STAR + OUTER SPARKS LOGO
+    $("downloadPdfBtn").addEventListener("click", async () => {
+      if (!window.jspdf || !window.jspdf.jsPDF) { window.print(); return; }
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+      const curr = $("invCurrency").value;
+      const sym = curr === "USD" ? "$" : curr === "GBP" ? "GBP " : curr === "AED" ? "AED " : "Rs. ";
+      const fPdf = n => sym + (Number(n)||0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const t = computeTotals();
+      const siteCfg = loadSiteConfig();
+
+      // Top accent bar
+      pdf.setFillColor(15, 81, 86);
+      pdf.rect(0, 0, 210, 4, "F");
+
+      // Embed Full Star + Sparks Logo (crisp 320x320 PNG)
+      const logoPng = await getLogoPngDataUrl();
+      let textX = 14;
+      if (logoPng) {
+        pdf.addImage(logoPng, "PNG", 14, 8, 18, 18);
+        textX = 35;
+      }
+
+      // Brand title: ANIPRIYA (brand teal/blue) + WEB SOLUTIONS (dark navy)
+      pdf.setFont("helvetica", "bold"); pdf.setFontSize(15.5);
+      pdf.setTextColor(8, 145, 178);
+      pdf.text("ANIPRIYA", textX, 15.2);
+      const aniW = pdf.getTextWidth("ANIPRIYA ");
+      pdf.setTextColor(15, 23, 42);
+      pdf.text("WEB SOLUTIONS", textX + aniW, 15.2);
+
+      pdf.setFont("helvetica", "normal"); pdf.setFontSize(8.8); pdf.setTextColor(71, 85, 105);
+      pdf.text(`${siteCfg.phone}  |  ${siteCfg.email}`, textX, 20.4);
+      if ($("coGstin").value.trim()) {
+        pdf.setTextColor(15, 81, 86); pdf.setFont("helvetica", "bold");
+        pdf.text("Tax ID / GSTIN: " + $("coGstin").value.trim(), textX, 25.0);
+      }
+
+      // Badge & Doc No
+      pdf.setFillColor(15, 81, 86); pdf.roundedRect(132, 9, 64, 8, 2, 2, "F");
+      pdf.setTextColor(255, 255, 255); pdf.setFont("helvetica", "bold"); pdf.setFontSize(8.5);
+      pdf.text($("docType").value + " (" + curr + ")", 164, 14.2, { align: "center" });
+      pdf.setTextColor(15, 23, 42); pdf.setFontSize(10);
+      pdf.text($("invNo").value || "INV-DRAFT", 196, 22, { align: "right" });
+      pdf.setFont("helvetica", "normal"); pdf.setFontSize(8.5);
+      pdf.text("Date: " + ($("invDate").value || todayIso()) + "  |  Due: " + ($("invDue").value || todayIso()), 196, 27, { align: "right" });
+
+      pdf.setDrawColor(226, 232, 240); pdf.line(14, 31, 196, 31);
+      pdf.setFont("helvetica", "bold"); pdf.setFontSize(10);
+      pdf.text("Bill To: " + ($("clName").value.trim() || "Client"), 14, 38);
+      pdf.setFont("helvetica", "normal"); pdf.setFontSize(9);
+      pdf.text(`Phone: ${$("clPhone").value.trim() || "-"}   Email: ${$("clEmail").value.trim() || "-"}`, 14, 43);
+      if ($("clAddr").value.trim()) pdf.text("Address: " + $("clAddr").value.trim(), 14, 48);
+      if ($("clGstin").value.trim()) pdf.text("Client Tax ID/GSTIN: " + $("clGstin").value.trim(), 14, 53);
+      if ($("coPayInfo").value.trim()) pdf.text("Pay To: " + $("coPayInfo").value.trim(), 196, 43, { align: "right" });
+
+      pdf.autoTable({
+        startY: 57,
+        head: [["#", "Description / Service", "HSN/SAC", "Qty", "Rate", "Amount"]],
+        body: invoiceItems.map((it, i) => [i+1, it.desc, it.hsn || "998314", it.qty, fPdf(it.rate), fPdf((it.qty||0)*(it.rate||0))]),
+        headStyles: { fillColor: [15, 81, 86] },
+        styles: { fontSize: 9 },
+        columnStyles: { 4: { halign: "right" }, 5: { halign: "right" } }
+      });
+
+      let y = pdf.lastAutoTable.finalY + 8;
+      pdf.setFont("helvetica", "bold"); pdf.setFontSize(9.2);
+      pdf.text("Amount in Words: " + numberToWords(t.grandTotal, curr), 14, y);
+      y += 8;
+      pdf.setFont("helvetica", "normal");
+      pdf.text("Subtotal: " + fPdf(t.subtotal), 196, y, { align: "right" }); y += 5;
+      if (t.discount > 0) {
+        const dLbl = t.discMode === "pct" ? `Discount (${t.rawDisc}%): ` : "Discount: ";
+        pdf.text(dLbl + "- " + fPdf(t.discount), 196, y, { align: "right" }); y += 5;
+      }
+      if (t.taxRate > 0) {
+        if (t.taxType === "cgst_sgst") {
+          pdf.text(`CGST (${t.taxRate/2}%): ` + fPdf(t.taxAmount/2), 196, y, { align: "right" }); y += 5;
+          pdf.text(`SGST (${t.taxRate/2}%): ` + fPdf(t.taxAmount/2), 196, y, { align: "right" }); y += 5;
+        } else {
+          pdf.text(`Tax (${t.taxRate}%): ` + fPdf(t.taxAmount), 196, y, { align: "right" }); y += 5;
+        }
+      }
+      pdf.setFont("helvetica", "bold"); pdf.setFontSize(11);
+      pdf.text("Grand Total: " + fPdf(t.grandTotal), 196, y + 2, { align: "right" });
+      if (t.advance > 0) {
+        pdf.setFont("helvetica", "normal"); pdf.setFontSize(9.5);
+        pdf.text("Advance Paid: " + fPdf(t.advance) + "  |  Balance Due: " + fPdf(t.due), 196, y + 8, { align: "right" });
+      }
+      if ($("invNotes").value.trim()) {
+        pdf.setFont("helvetica", "normal"); pdf.setFontSize(8.5); pdf.setTextColor(71, 85, 105);
+        pdf.text("Notes: " + $("invNotes").value.trim(), 14, y + 15, { maxWidth: 180 });
+      }
+      pdf.save(($("invNo").value || "Anipriya-Doc") + "-" + curr + ".pdf");
+      showAlert("Star + Sparks Logo के साथ PDF डाउनलोड हो गई है!", "ok");
+    });
+
+    // Send Quotation / Invoice directly via Gmail Compose
+    $("gmailInvBtn").addEventListener("click", () => {
+      const to = $("clEmail").value.trim();
+      const curr = $("invCurrency").value;
+      const t = computeTotals();
+      const siteCfg = loadSiteConfig();
+      const docTitle = $("docType").value;
+      const docNo = $("invNo").value || "ANP-DOC";
+      const client = $("clName").value.trim() || "Sir/Madam";
+      const itemsText = invoiceItems.map((it, i) => `${i+1}. ${it.desc} (Qty: ${it.qty}) - ${fmtMoney((it.qty||0)*(it.rate||0), curr)}`).join("\n");
+      const subject = `${docTitle} ${docNo} from Anipriya Web Solutions`;
+      const body =
+`Dear ${client},
+
+Greetings from Anipriya Web Solutions!
+
+Please find below the details of your ${docTitle}:
+Document No: ${docNo}
+Date: ${$("invDate").value || todayIso()}
+Valid Until / Due Date: ${$("invDue").value || todayIso()}
+
+Services / Items:
+${itemsText}
+
+Subtotal: ${fmtMoney(t.subtotal, curr)}${t.discount > 0 ? `\nDiscount: - ${fmtMoney(t.discount, curr)}` : ""}${t.taxRate > 0 ? `\nTax (${t.taxRate}%): ${fmtMoney(t.taxAmount, curr)}` : ""}
+Grand Total: ${fmtMoney(t.grandTotal, curr)}${t.advance > 0 ? `\nAdvance Paid: ${fmtMoney(t.advance, curr)}\nBalance Due: ${fmtMoney(t.due, curr)}` : ""}
+${$("coPayInfo").value.trim() ? `\nPayment Details: ${$("coPayInfo").value.trim()}` : ""}
+
+(Tip: You can attach the downloaded PDF copy to this email before sending.)
+
+Best regards,
+Anipriya Web Solutions
+${siteCfg.phone} | ${siteCfg.email}`;
+
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.open(gmailUrl, "_blank");
+      showAlert("Gmail Compose खुल गया है! चाहें तो डाउनलोड की गई PDF अटैच करके भेज दें।", "ok");
+    });
+
+    $("printInvBtn").addEventListener("click", () => { renderInvoicePreview(); window.print(); });
+    $("saveInvBtn").addEventListener("click", () => {
+      const t = computeTotals();
+      const rec = {
+        invNo: $("invNo").value || makeDocNo(),
+        docType: $("docType").value,
+        curr: $("invCurrency").value,
+        invDate: $("invDate").value || todayIso(),
+        invDue: $("invDue").value || todayIso(),
+        invStatus: $("invStatus").value,
+        clName: $("clName").value.trim() || "Client",
+        clPhone: $("clPhone").value.trim(),
+        clEmail: $("clEmail").value.trim(),
+        clGstin: $("clGstin").value.trim(),
+        clAddr: $("clAddr").value.trim(),
+        taxType: t.taxType, taxRate: t.taxRate, discount: t.discount, rawDisc: t.rawDisc, discMode: t.discMode, advance: t.advance, grandTotal: t.grandTotal,
+        notes: $("invNotes").value.trim(),
+        items: invoiceItems.map(x => ({...x}))
+      };
+      const saved = JSON.parse(localStorage.getItem(INVOICES_KEY) || "[]").filter(x => x.invNo !== rec.invNo);
+      saved.unshift(rec);
+      localStorage.setItem(INVOICES_KEY, JSON.stringify(saved));
+      renderSavedBills();
+      showAlert("Saved: " + rec.invNo, "ok");
+    });
+
+    $("waInvBtn").addEventListener("click", () => {
+      const phone = $("clPhone").value.replace(/\D/g, "");
+      if (!phone) { showAlert("Please enter Client Phone / WhatsApp number first.", "err"); return; }
+      const curr = $("invCurrency").value;
+      const t = computeTotals();
+      const msg = `*Anipriya Web Solutions*\n${$("docType").value} (${curr})\nNo: ${$("invNo").value}\nClient: ${$("clName").value}\nTotal: *${fmtMoney(t.grandTotal, curr)}*\nBalance Due: ${fmtMoney(t.due, curr)}\n${$("coPayInfo").value ? "Pay To: " + $("coPayInfo").value : ""}`;
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank");
+    });
+
+    $("resetInvBtn").addEventListener("click", () => {
+      $("invNo").value = makeDocNo(); $("invDate").value = todayIso(); $("invDue").value = todayIso();
+      $("clName").value = ""; $("clPhone").value = ""; $("clEmail").value = ""; $("clGstin").value = ""; $("clAddr").value = "";
+      $("invDiscount").value = "0"; $("invAdvance").value = "0";
+      invoiceItems = [{ desc: "Custom Business Website Design & Setup", hsn: "998314", qty: 1, rate: 6999 }];
+      renderLineItemsEditor(); renderInvoicePreview();
+    });
+
+    $("addItemBtn").addEventListener("click", () => {
+      invoiceItems.push({ desc: "Additional Service / Module", hsn: "998314", qty: 1, rate: 1000 });
+      renderLineItemsEditor(); renderInvoicePreview();
+    });
+
+    $("invCurrency").addEventListener("change", () => {
+      const c = $("invCurrency").value;
+      if (c === "INR") { $("invTaxType").value = "cgst_sgst"; $("invGstRate").value = "18"; }
+      else { $("invTaxType").value = "none"; $("invGstRate").value = "0"; }
+      renderInvoicePreview();
+    });
+
+    ["docType","invCurrency","invStatus","invNo","invDate","invDue","clName","clPhone","clEmail","clGstin","clAddr","invTaxType","invGstRate","invDiscount","invDiscountMode","invAdvance","coGstin","coPayInfo","invNotes"]
+      .forEach(id => { $(id).addEventListener("input", renderInvoicePreview); $(id).addEventListener("change", renderInvoicePreview); });
+
+    // Init
+    applyLogoEverywhere();
+    $("invNo").value = makeDocNo("TAX INVOICE (GST)");
+    $("invDate").value = todayIso();
+    $("invDue").value = todayIso();
+    if (sessionStorage.getItem("anipriya_unlocked") === "1") unlock();
+  </script>
+</body>
+</html>
