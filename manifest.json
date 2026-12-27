@@ -1,0 +1,16 @@
+{
+  "name": "Anipriya Web Solutions",
+  "short_name": "Anipriya Web",
+  "description": "Custom Business Websites, GST Billing Systems & CRM Automation",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#06b6d4",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
